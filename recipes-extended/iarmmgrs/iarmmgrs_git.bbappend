@@ -1,2 +1,23 @@
 SRC_URI_remove = "${RDK_GENERIC_ROOT_GIT}/iarmmgrs/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=iarmmgrs"
 SRC_URI += "git://code.rdkcentral.com/r/rdk/components/generic/iarmmgrs;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=iarmmgrs"
+
+SRCREV_iarmmgrs = ""
+SRCREV = "${AUTOREV}"
+
+DEPENDS += " glib-2.0 jansson openssl nopoll"
+
+INCLUDE_DIRS += " -I${S}/vrexmgr/include \
+                  -I${S}/ipMgr/include \
+                  -I=${includedir} \
+                  -I${STAGING_INCDIR}/nopoll \
+                "
+
+LDFLAGS += " -lpthread -lglib-2.0 -lnopoll -lgio-2.0 -lgobject-2.0 -ljansson -lssl -lcrypto -lcurl -lyajl"
+
+CFLAGS_append = " -DNO_RF4CE "
+
+do_install_append() {
+    # Install header files
+    install -d ${D}${includedir}/rdk/iarmmgrs/vrexmgr
+    install -m 0644 ${S}/vrexmgr/include/*.h ${D}${includedir}/rdk/iarmmgrs/vrexmgr
+}

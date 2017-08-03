@@ -1,2 +1,6 @@
+BBMASK .= "|meta-rdk-video/recipes-extended/hwselftest/"
+BBMASK .= "|meta-rdk-video/recipes-extended/injectedbundle/"
+BBMASK .= "|meta-rdk-video/recipes-extended/jquery/"
+BBMASK .= "|meta-rdk-video/recipes-extended/rdk-nodejs/"
 BBMASK .= "|meta-rdk/recipes-common/webpa/webpabroadband_git.bb"
 BBMASK .= "|meta-rdk-broadband/"
