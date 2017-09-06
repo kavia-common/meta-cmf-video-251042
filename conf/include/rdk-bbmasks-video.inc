@@ -1,3 +1,4 @@
+BBMASK .= "|meta-rdk-video/recipes-extended/closedcaption/closedcaption-hal-noop_git.bb"
 BBMASK .= "|meta-rdk-video/recipes-extended/hwselftest/"
 BBMASK .= "|meta-rdk-video/recipes-extended/injectedbundle/"
 BBMASK .= "|meta-rdk-video/recipes-extended/jquery/"
