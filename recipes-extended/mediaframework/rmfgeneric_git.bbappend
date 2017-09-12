@@ -3,3 +3,6 @@ SRC_URI += "git://code.rdkcentral.com/r/components/generic/mediaframework;protoc
 
 SRCREV_rmfgeneric = ""
 SRCREV = "${AUTOREV}"
+
+DEPENDS_remove = "base64"
+DEPENDS += "trower-base64"
