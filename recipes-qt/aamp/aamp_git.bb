@@ -18,6 +18,9 @@ DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'webkit', 'qtwebkit', '', d)
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'rdkbrowser2', 'wpe-webkit', '', d)}"
 DEPENDS += "closedcaption"
 
+# IARM and device settings support
+CXXFLAGS += "-I${STAGING_INCDIR}/rdk/iarmbus -I${STAGING_INCDIR}/rdk/iarmmgrs-hal -I${STAGING_INCDIR}/rdk/ds -I${STAGING_INCDIR}/rdk/ds-hal -I${STAGING_INCDIR}/rdk/ds-rpc -I${STAGING_INCDIR}/systemd"
+
 inherit cmake
 EXTRA_OECMAKE += " -DCMAKE_USE_RDK_PLUGINS=1"
 EXTRA_OECMAKE += " -DCMAKE_AAMP_CC_ENABLED=1"
