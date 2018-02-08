@@ -5,8 +5,5 @@ SRCREV_netsrvmgr = ""
 SRCREV = "${AUTOREV}"
 
 DEPENDS_remove = "authservice"
-DEPENDS_remove = "nlmonitor"
 
 PACKAGECONFIG[lostfound] = ""
-
-EXTRA_OECONF_remove = "--enable-nlmonitor"
