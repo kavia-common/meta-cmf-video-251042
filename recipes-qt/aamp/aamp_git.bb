@@ -1,6 +1,6 @@
 SUMMARY = "RDK AAMP component"
 SECTION = "qtapps"
-LICENSE = "Comcast"
+LICENSE = "RDK"
 LIC_FILES_CHKSUM = "file://base16.h;md5=4fba23af4b0032a6d5395154ff35366c"
 PV = "${RDK_RELEASE}+git${SRCREV}"
 
@@ -40,7 +40,7 @@ FILES_${PN}-dbg +="${libdir}/gstreamer-1.0/.debug/*"
 
 INSANE_SKIP_${PN} = "dev-so"
 
-inherit comcast-breakpad
+inherit comcast-breakpad coverity
 
 do_install_append() {
     rm -rf ${D}/${bindir}
