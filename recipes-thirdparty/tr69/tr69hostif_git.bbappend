@@ -4,4 +4,6 @@ SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/tr69hostif;protocol=${RDK_GIT
 SRCREV_tr69hostif = ""
 SRCREV = "${AUTOREV}"
 
+DEPENDS_remove = "estoria"
+
 #PACKAGECONFIG_hybrid += "moca"
