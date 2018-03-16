@@ -1,2 +1,4 @@
-SRC_URI_remove = "${RDK_GENERIC_ROOT_GIT}/aamp/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH}"
+SRC_URI_remove = "${RDK_CPC_ROOT_GIT}/aamp/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH}"
 SRC_URI += "${CMF_GIT_ROOT}/components/generic/aamp;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH}"
+
+inherit coverity
