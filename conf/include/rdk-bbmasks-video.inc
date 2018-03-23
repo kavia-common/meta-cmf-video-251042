@@ -13,6 +13,7 @@ BBMASK .= "|meta-rdk-video/recipes-extended/closedcaption/closedcaption-hal-noop
 BBMASK .= "|meta-rdk-video/recipes-extended/fog/"
 BBMASK .= "|meta-rdk-video/recipes-extended/injectedbundle/"
 BBMASK .= "|meta-rdk-video/recipes-extended/rdk-nodejs/"
+BBMASK .= "|meta-rdk-video/recipes-extended/rdkmediaplayer/"
 BBMASK .= "|meta-rdk-video/recipes-qt/sec-api/"
 BBMASK .= "|meta-rdk-video/recipes-raspberrypi/"
 BBMASK .= "|meta-rdk-broadband/"
