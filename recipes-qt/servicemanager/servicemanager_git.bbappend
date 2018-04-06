@@ -5,5 +5,3 @@ SRC_URI += "${CMF_GIT_ROOT}/rdk/devices/intel-x86-pc/emulator/servicemanager;pro
 
 SRCREV_servicemanager = "${RDK_GIT_BRANCH}"
 SRCREV_svcmgrplat = "${RDK_GIT_BRANCH}"
-
-DEPENDS += " directfb"
