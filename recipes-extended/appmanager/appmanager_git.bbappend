@@ -1,0 +1,2 @@
+SRC_URI_remove = "${RDK_GENERIC_ROOT_GIT}/appmanager/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=generic"
+SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/appmanager;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=generic"
