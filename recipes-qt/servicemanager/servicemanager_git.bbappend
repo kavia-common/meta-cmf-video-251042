@@ -6,5 +6,4 @@ SRC_URI += "${CMF_GIT_ROOT}/rdk/devices/intel-x86-pc/emulator/servicemanager;pro
 SRCREV_servicemanager = "${AUTOREV}"
 SRCREV_svcmgrplat = "${AUTOREV}"
 
-DEPENDS_remove = "tts"
 DEPENDS_remove = "virtual/secapi"
