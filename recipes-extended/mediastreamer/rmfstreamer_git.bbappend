@@ -3,3 +3,5 @@ SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/rmf_mediastreamer;protocol=${
 
 SRCREV_rmfmediastreamergeneric = ""
 SRCREV = "${AUTOREV}"
+
+DEPENDS += "gnutls"
