@@ -4,7 +4,4 @@ SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/tr69hostif;protocol=${CMF_GIT
 SRCREV_tr69hostif = ""
 SRCREV = "${AUTOREV}"
 
-LDFLAGS_remove_morty = " -lproc-3.2.8"
-LDFLAGS_append_morty = " -lprocps"
-
 #PACKAGECONFIG_hybrid += "moca"
