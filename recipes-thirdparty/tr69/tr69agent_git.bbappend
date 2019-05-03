@@ -3,3 +3,5 @@ SRC_URI += "${CMF_GIT_ROOT}/components/generic/tr69;protocol=${CMF_GIT_PROTOCOL}
 
 SRCREV_tr69generic = ""
 SRCREV = "${AUTOREV}"
+
+inherit coverity

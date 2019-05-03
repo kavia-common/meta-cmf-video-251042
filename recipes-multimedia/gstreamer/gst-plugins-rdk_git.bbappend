@@ -2,3 +2,5 @@ SRC_URI_remove = "git://${RDK_GIT}/rdk/components/generic/gst-plugins-rdk/generi
 SRC_URI += "${CMF_GIT_ROOT}/components/generic/gst-plugins-rdk;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH}"
 
 PACKAGECONFIG_remove = "tee"
+
+inherit coverity

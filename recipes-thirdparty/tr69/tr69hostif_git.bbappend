@@ -7,4 +7,6 @@ SRCREV = "${AUTOREV}"
 DEPENDS_remove = "bluetooth-leappmgr"
 RDEPENDS_${PN}_remove = "bluetooth-leappmgr"
 
+inherit coverity
+
 #PACKAGECONFIG_hybrid += "moca"
