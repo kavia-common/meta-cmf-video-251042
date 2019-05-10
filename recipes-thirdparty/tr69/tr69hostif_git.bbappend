@@ -4,9 +4,6 @@ SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/tr69hostif;protocol=${CMF_GIT
 SRCREV_tr69hostif = ""
 SRCREV = "${AUTOREV}"
 
-DEPENDS_remove = "bluetooth-leappmgr"
-RDEPENDS_${PN}_remove = "bluetooth-leappmgr"
-
 inherit coverity
 
 #PACKAGECONFIG_hybrid += "moca"
