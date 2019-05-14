@@ -3,3 +3,5 @@ SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/audiocapturemgr;protocol=${CM
 
 SRCREV_audiocapturemgr = ""
 SRCREV = "${AUTOREV}"
+
+inherit coverity
