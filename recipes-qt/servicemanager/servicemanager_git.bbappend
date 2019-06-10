@@ -4,3 +4,4 @@ SRC_URI_remove = "${RDK_GENERIC_ROOT_GIT}/servicemanager/soc/${SVCMGR_PLATFORM_S
 SRC_URI += "${CMF_GIT_ROOT}/rdk/devices/intel-x86-pc/emulator/servicemanager;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/platform/rdkemulator;name=svcmgrplat"
 
 DEPENDS_remove = "virtual/secapi"
+DEPENDS += "netsrvmgr"
