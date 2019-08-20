@@ -7,3 +7,4 @@ SRCREV = "${AUTOREV}"
 DEPENDS_remove = "authservice"
 
 PACKAGECONFIG[lostfound] = ""
+PACKAGECONFIG_remove = "breakpad"
