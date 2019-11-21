@@ -5,3 +5,5 @@ SRCREV_rmfmediastreamergeneric = ""
 SRCREV = "${AUTOREV}"
 
 DEPENDS += "gnutls"
+
+CXXFLAGS += " -DRT_PLATFORM_LINUX -I${STAGING_INCDIR}/pxcore "
