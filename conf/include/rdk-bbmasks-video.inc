@@ -10,6 +10,7 @@
 # ============================================================================
 #
 BBMASK .= "|meta-rdk-video/recipes-extended/closedcaption/closedcaption-hal-noop_git.bb"
+BBMASK .= "|meta-rdk-video/recipes-extended/gst-svp-ext/"
 BBMASK .= "|meta-rdk-video/recipes-extended/rdk-nodejs/"
 BBMASK .= "|meta-rdk-video/recipes-qt/sec-api/"
 BBMASK .= "|meta-rdk-video/recipes-raspberrypi/"
