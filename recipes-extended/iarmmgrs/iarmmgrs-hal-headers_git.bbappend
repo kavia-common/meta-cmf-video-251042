@@ -3,4 +3,5 @@ SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/iarmmgrs;protocol=${CMF_GIT_P
 
 do_install_append() {
     install -m 0644 ${S}/vrexmgr/include/vrexMgr.h ${D}${includedir}/rdk/iarmmgrs-hal
+    install -m 0644 ${S}/receiver/include/receiverMgr.h ${D}${includedir}/rdk/iarmmgrs-hal
 }
