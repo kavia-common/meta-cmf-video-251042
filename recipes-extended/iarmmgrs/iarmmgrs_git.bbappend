@@ -7,7 +7,7 @@ SRCREV = "${AUTOREV}"
 DEPENDS += " glib-2.0 jansson openssl nopoll"
 
 DEPENDS_append_hybrid = " virtual/mfrlib"
-RDEPENDS_${PN}_hybrid = " virtual/mfrlib"
+RDEPENDS_${PN}_append_hybrid = " virtual/mfrlib"
 
 INCLUDE_DIRS += " -I${S}/vrexmgr/include \
                   -I${S}/ipMgr/include \
