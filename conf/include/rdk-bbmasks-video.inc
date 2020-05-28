@@ -17,3 +17,5 @@ BBMASK .= "|meta-rdk-video/recipes-raspberrypi/"
 BBMASK .= "|meta-rdk-broadband/"
 
 BBMASK .= "|meta-rdk-ext/recipes-extended/jquery/"
+
+BBMASK .= "|meta-wpe/recipes-multimedia/libopus/"
