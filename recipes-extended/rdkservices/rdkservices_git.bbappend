@@ -1,6 +1,9 @@
 # Unpin rdkservice to build tip of master
 SRCREV = "${AUTOREV}"
 
+SRC_URI_remove = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=release"
+SRC_URI += "${CMF_GITHUB_ROOT}/rdkservices.git;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_RELEASE_BRANCH}"
+
 SRC_URI_remove = "file://0001-Fix-DisplayInfo-build-with-SDK-14.4.patch"
 SRC_URI += "file://0001-Fix-DisplayInfo-build-with-SDK-14.4.patch;apply=no"
 
