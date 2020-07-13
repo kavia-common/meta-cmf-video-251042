@@ -7,7 +7,7 @@ SRC_URI += "${CMF_GITHUB_ROOT}/rdkservices.git;protocol=${CMF_GIT_PROTOCOL};bran
 SRC_URI_remove = "file://0001-Fix-DisplayInfo-build-with-SDK-14.4.patch"
 SRC_URI += "file://0001-Fix-DisplayInfo-build-with-SDK-14.4.patch;apply=no"
 
-# we need to patch to code for RPi camera
+# we need to patch to code for rdkservices
 do_rdkservices_patches() {
     cd ${S}
     if [ ! -e patch_applied ]; then
