@@ -19,6 +19,6 @@ do_rdkservices_patches() {
         touch patch_applied
     fi
 }
-addtask rdkservices_patches after do_unpack before do_compile
+addtask rdkservices_patches after do_patch before do_compile
 
 inherit coverity
