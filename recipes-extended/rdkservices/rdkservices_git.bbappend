@@ -7,10 +7,12 @@ SRC_URI += "${CMF_GITHUB_ROOT}/rdkservices.git;protocol=${CMF_GIT_PROTOCOL};bran
 SRC_URI_remove = "file://0001-Fix-DisplayInfo-build-with-SDK-14.4.patch"
 SRC_URI_remove = "file://0003-OpenCDM-optimize-isTypeSupported.patch"
 SRC_URI_remove = "file://0002-RDK-28534-Comcast-Security-Agent-changes.patch"
+SRC_URI_remove = "file://0001-RDKShell.patch"
 
 SRC_URI += "file://0001-Fix-DisplayInfo-build-with-SDK-14.4.patch;apply=no"
 SRC_URI += "file://0003-OpenCDM-optimize-isTypeSupported.patch;apply=no"
 SRC_URI += "file://0002-RDK-28534-Comcast-Security-Agent-changes.patch;apply=no"
+SRC_URI += "file://0001-RDKShell.patch;apply=no"
 
 # we need to patch to code for rdkservices
 do_rdkservices_patches() {
@@ -19,6 +21,7 @@ do_rdkservices_patches() {
         patch -p1 < ${WORKDIR}/0001-Fix-DisplayInfo-build-with-SDK-14.4.patch
         patch -p1 < ${WORKDIR}/0003-OpenCDM-optimize-isTypeSupported.patch
         patch -p1 < ${WORKDIR}/0002-RDK-28534-Comcast-Security-Agent-changes.patch
+        patch -p1 < ${WORKDIR}/0001-RDKShell.patch
         touch patch_applied
     fi
 }
