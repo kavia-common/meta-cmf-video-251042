@@ -8,11 +8,13 @@ SRC_URI_remove = "file://0001-Fix-DisplayInfo-build-with-SDK-14.4.patch"
 SRC_URI_remove = "file://0003-OpenCDM-optimize-isTypeSupported.patch"
 SRC_URI_remove = "file://0002-RDK-28534-Comcast-Security-Agent-changes.patch"
 SRC_URI_remove = "file://0001-RDKShell.patch"
+SRC_URI_remove = "file://0001-DELIA-45155-4.4_p1v-build-fail-wit-revert-RDK-25879.patch"
 
 SRC_URI += "file://0001-Fix-DisplayInfo-build-with-SDK-14.4.patch;apply=no"
 SRC_URI += "file://0003-OpenCDM-optimize-isTypeSupported.patch;apply=no"
 SRC_URI += "file://0002-RDK-28534-Comcast-Security-Agent-changes.patch;apply=no"
 SRC_URI += "file://0001-RDKShell.patch;apply=no"
+SRC_URI += "file://0001-DELIA-45155-4.4_p1v-build-fail-wit-revert-RDK-25879.patch;apply=no"
 
 # we need to patch to code for rdkservices
 do_rdkservices_patches() {
@@ -22,6 +24,7 @@ do_rdkservices_patches() {
         patch -p1 < ${WORKDIR}/0003-OpenCDM-optimize-isTypeSupported.patch
         patch -p1 < ${WORKDIR}/0002-RDK-28534-Comcast-Security-Agent-changes.patch
         patch -p1 < ${WORKDIR}/0001-RDKShell.patch
+        patch -p1 < ${WORKDIR}/0001-DELIA-45155-4.4_p1v-build-fail-wit-revert-RDK-25879.patch
         touch patch_applied
     fi
 }
