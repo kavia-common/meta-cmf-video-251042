@@ -6,3 +6,6 @@ SRCREV_gstpluginsrdkaamp = "${AUTOREV}"
 SRCREV_FORMAT = "gst-plugins-rdk-aamp"
 
 inherit coverity
+
+DEPENDS += "devicesettings"
+RDEPENDS_${PN} += "devicesettings"
