@@ -12,5 +12,5 @@ EXTRA_OEMAKE+= "BCM_VIRTUALDISPLAY_WIDTH=1280"
 inherit coverity
 
 do_compile_prepend () {
-        oe_runmake -C ${S} -f Makefile clean
+        oe_runmake -C ${S} -f Makefile cleanall
 }
