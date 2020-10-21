@@ -29,6 +29,3 @@ BBMASK .= "|meta-cmf-broadband/"
 
 BBMASK .= "|meta-rdk-ext/recipes-extended/jquery/"
 BBMASK .= "|meta-cmf/recipes-extended/jquery/"
-
-BBMASK .= "|meta-wpe/recipes-graphics/libepoxy/"
-BBMASK .= "|meta-wpe/recipes-multimedia/libopus/"
