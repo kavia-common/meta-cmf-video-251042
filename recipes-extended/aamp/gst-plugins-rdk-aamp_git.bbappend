@@ -1,9 +1,7 @@
-SRC_URI_remove = "${CMF_GIT_ROOT}/rdk/components/generic/gst-plugins-rdk-aamp;protocol=${CMF_GIT_PROTOCOL};branch=${AAMP_GST_PLUG_IN_RELEASE_TAG_NAME};nobranch=1"
-SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/gst-plugins-rdk-aamp;protocol=${CMF_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};nobranch=1"
+# bb file in meta-rdk-video points to CMF repository
+AAMP_GST_PLUG_IN_RELEASE_TAG_NAME = "${RDK_GIT_BRANCH}"
 
-PV = "${RDK_RELEASE}"
-SRCREV_gstpluginsrdkaamp = "${AUTOREV}"
-SRCREV_FORMAT = "gst-plugins-rdk-aamp"
+SRCREV_gstplug-rdk-aamp = "${AUTOREV}"
 
 inherit coverity
 
