@@ -8,3 +8,8 @@ DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'systemd', ' systemd', '', d
 LDFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'systemd', ' -lsystemd', '', d)}"
 
 inherit coverity
+
+do_install_prepend() {
+    install -d ${S}/../build
+    install -m 0755 ${B}/aamp-cli ${S}/../build
+}
