@@ -10,6 +10,12 @@ LDFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'systemd', ' -lsystemd', '',
 inherit coverity
 
 do_install_prepend() {
-    install -d ${S}/../build
-    install -m 0755 ${B}/aamp-cli ${S}/../build
+    if [ ! -d ${S}/../build ]
+    then
+        install -d ${S}/../build
+        if [ ! -f ${S}/../build/aamp-cli ]
+        then
+            install -m 0755 ${B}/aamp-cli ${S}/../build
+        fi
+    fi
 }
