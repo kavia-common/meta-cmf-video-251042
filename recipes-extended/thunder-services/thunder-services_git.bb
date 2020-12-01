@@ -5,8 +5,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=39fb5e7bc6aded7b6d2a5f5aa553425f"
 PR = "r1"
 
 SRC_URI = "git://github.com/rdkcentral/ThunderNanoServices.git;protocol=git;branch=master;name=thunderservices"
-# revision: 10 Aug 2020, to match with Thunder R1 release
-SRCREV = "b69c3ccc609f80f57c4cdc9c23a34f63d38c3798"
+# revision: Nov 27, 2020
+SRCREV = "86491ccac40461606e2798c7a743ede9b06a835b"
 
 SRCREV_FORMAT = "thunderservices"
 
