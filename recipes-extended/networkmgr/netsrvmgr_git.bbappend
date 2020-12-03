@@ -4,3 +4,6 @@ SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/netsrvmgr;protocol=${CMF_GIT_
 DEPENDS_remove = "authservice"
 
 PACKAGECONFIG[lostfound] = ""
+
+#disable virtual interfaces by default.
+CXXFLAGS += "-DNO_VIRTUAL_INTERFACES"
