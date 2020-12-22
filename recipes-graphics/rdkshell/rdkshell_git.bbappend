@@ -3,6 +3,8 @@ SRC_URI += "${CMF_GITHUB_ROOT}/RDKShell;protocol=${CMF_GIT_PROTOCOL};branch=${CM
 
 SRCREV = "${AUTOREV}"
 
+DEPENDS += "libpng"
+
 inherit coverity
 
 do_install_append() {
