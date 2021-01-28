@@ -27,7 +27,7 @@ S = "${WORKDIR}/git"
 
 SRCREV = "${AUTOREV}"
 
-SRC_URI = "${CMF_GITHUB_ROOT}/xdialserver;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_MASTER_BRANCH}"
+SRC_URI = "${CMF_GITHUB_ROOT}/xdialserver;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GITHUB_MASTER_BRANCH}"
 
 inherit systemd
 DEPENDS+="c-ares curl util-linux libxml2 libsoup-2.4 glib-2.0 gssdp pxcore-libnode"
