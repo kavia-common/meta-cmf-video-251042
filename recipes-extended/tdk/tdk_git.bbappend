@@ -2,7 +2,6 @@ SRC_URI_remove = "${RDK_GENERIC_ROOT_GIT}/tdk/generic;protocol=${RDK_GIT_PROTOCO
 SRC_URI += "${CMF_GIT_ROOT}/rdk/tools/tdk;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=tdk"
 
 DEPENDS_append_client = " xupnp"
-RDEPENDS_${PN} += " devicesettings"
 
 export MAX_NUM_TUNERS ?= "4"
 
