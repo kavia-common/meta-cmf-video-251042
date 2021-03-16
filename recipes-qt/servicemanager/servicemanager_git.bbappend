@@ -1,3 +1,0 @@
-EXTRA_QMAKEVARS_PRE += "DEFINES+=CONTINUEWATCHING_DISABLE_SECAPI"
-DEPENDS_remove = "virtual/secapi"
-DEPENDS += "netsrvmgr"
