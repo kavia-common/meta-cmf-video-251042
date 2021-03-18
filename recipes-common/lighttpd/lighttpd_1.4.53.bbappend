@@ -1,8 +1,9 @@
-RDEPENDS_${PN} += "\
-                lighttpd-module-alias \
-		"
+FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
+
+SRC_URI += "file://p_dummy_auth.conf"
 
 do_install_append () {
-	#Enable mod_alias in configuration.
-	sed -i -e '/^#.*mod_alias/s/^./ /' ${D}${sysconfdir}/lighttpd/lighttpd.conf
+	install -m 0644 ${WORKDIR}/p_dummy_auth.conf ${D}${sysconfdir}/lighttpd.d/
 }
+
+FILES_${PN} += "${sysconfdir}/lighttpd.d/p_dummy_auth.conf"
