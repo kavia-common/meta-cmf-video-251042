@@ -10,7 +10,7 @@ SRCREV = "86491ccac40461606e2798c7a743ede9b06a835b"
 
 SRCREV_FORMAT = "thunderservices"
 
-DEPENDS = "wpeframework"
+DEPENDS = "wpeframework wpeframework-interfaces"
 
 # ----------------------------------------------------------------------------
 require recipes-extended/rdkservices/include/wpeframework-plugins.inc
