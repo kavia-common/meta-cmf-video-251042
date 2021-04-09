@@ -1,16 +1,10 @@
-SRC_URI_remove = "${RDK_GENERIC_ROOT_GIT}/iarmmgrs/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH};name=iarmmgrs"
-SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/iarmmgrs;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=iarmmgrs"
-
-DEPENDS += " glib-2.0 jansson openssl nopoll"
+DEPENDS += " glib-2.0 jansson nopoll"
 
 DEPENDS_append_hybrid = " virtual/mfrlib"
 RDEPENDS_${PN}_append_hybrid = " virtual/mfrlib"
 
-INCLUDE_DIRS += " -I${S}/vrexmgr/include \
-                  -I${S}/ipMgr/include \
-                  -I=${includedir} \
-                  -I${STAGING_INCDIR}/nopoll \
-                "
+INCLUDE_DIRS += " -I${STAGING_INCDIR}/nopoll \
+"
 
 LDFLAGS += " -lnopoll -lgio-2.0 -lgobject-2.0 -ljansson -lssl -lcrypto -lcurl -lyajl"
 
