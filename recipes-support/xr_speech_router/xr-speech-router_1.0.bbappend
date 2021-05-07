@@ -2,3 +2,6 @@ SRC_URI_remove = "${RDK_GENERIC_ROOT_GIT}/xr-speech-router/generic;protocol=${RD
 SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/xr-speech-router;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=xr-speech-router"
 
 inherit coverity
+
+EXTRA_OECONF_remove = " GIT_BRANCH=${RDK_GIT_BRANCH}"
+EXTRA_OECONF_append = " GIT_BRANCH=${CMF_GIT_BRANCH}"

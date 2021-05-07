@@ -2,3 +2,8 @@ SRC_URI_remove = "${RDK_GENERIC_ROOT_GIT}/control/generic;protocol=${RDK_GIT_PRO
 SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/control;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=ctrlm-main"
 
 DEPENDS_append = " ctrlm-headers"
+
+EXTRA_OECONF_remove = " GIT_BRANCH=${RDK_GIT_BRANCH}"
+EXTRA_OECONF_append = " GIT_BRANCH=${CMF_GIT_BRANCH}"
+
+EXTRA_OECONF_append = " --enable-cpc"
