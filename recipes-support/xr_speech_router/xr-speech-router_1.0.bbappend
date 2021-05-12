@@ -5,9 +5,3 @@ inherit coverity
 
 EXTRA_OECONF_remove = " GIT_BRANCH=${RDK_GIT_BRANCH}"
 EXTRA_OECONF_append = " GIT_BRANCH=${CMF_GIT_BRANCH}"
-
-CFLAGS_remove = "-Werror"
-
-ENABLE_HTTP_SUPPORT   = "0"
-ENABLE_WS_SUPPORT     = "0"
-XRAUDIO_RESOURCE_MGMT = "0"
