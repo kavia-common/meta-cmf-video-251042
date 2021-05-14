@@ -6,7 +6,8 @@ inherit coverity
 EXTRA_OECONF_remove = " GIT_BRANCH=${RDK_GIT_BRANCH}"
 EXTRA_OECONF_append = " GIT_BRANCH=${CMF_GIT_BRANCH}"
 
-DEPENDS += "ctrlm-xraudio-hal"
+DEPENDS_append = " ctrlm-xraudio-hal jansson"
+LDFLAGS=" -ljansson"
 
 XRAUDIO_KWD_COMPONENT = ""
 XRAUDIO_DECODE_ADPCM  = "1"
