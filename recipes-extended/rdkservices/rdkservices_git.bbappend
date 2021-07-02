@@ -29,3 +29,5 @@ PACKAGECONFIG[systemservices]       = "-DPLUGIN_SYSTEMSERVICES=ON \
                                        -DPLUGIN_SYSTEM_PRECONDITIONS_EXTRA="${SYSTEM_PRECONDITIONS}" \
                                        , -DPLUGIN_SYSTEMSERVICES=OFF \
                                        , ${PLUGIN_SYSTEM_DEPENDS}, ${PLUGIN_SYSTEM_RDEPENDS}"
+DEPENDS_remove = "${@bb.utils.contains('DISTRO_FEATURES', 'ipclient', ' audiocapturemgr storagemanager', '', d)}"
+
