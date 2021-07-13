@@ -1,0 +1,7 @@
+WHITELISTING GPLv3+ LICENSES
+----------------------------
+
+* To whitelist binutils and libbfd component which are required for gperf integration, append the DISTRO_FEATURES as below (maybe in local.conf)
+DISTRO_FEATURES_append = " rdk-profiling"
+
+* This enable SHOULD NOT be checked-in to any RDK-hosted repository.
