@@ -12,6 +12,7 @@ PACKAGES = "\
 #Profiling tools
 RDEPENDS_packagegroup-rdk-profiling = "\
   collectd \
+  gperftools \
   smem \   
   "
 
