@@ -15,6 +15,19 @@ SRCREV = "${AUTOREV}"
 SRC_URI = "${CMF_GITHUB_ROOT}/xdialserver;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GITHUB_MASTER_BRANCH}"
 SRC_URI_append_dunfell = " file://40543_xdial-changes.patch"
 
+SRC_URI += "file://rtdial-enable-hide.patch;apply=0"
+
+# we need to patch to code for xdialserver
+do_xdialserver_patches() {
+    cd ${S}/..
+    if [ ! -e patch_applied ]; then
+        bbnote "Patching rtdial-enable-hide.patch"
+        patch -p1 < ${WORKDIR}/rtdial-enable-hide.patch
+        touch patch_applied
+    fi
+}
+addtask xdialserver_patches after do_unpack before do_configure
+
 inherit systemd coverity cmake
 DEPENDS+="c-ares curl util-linux libxml2 libsoup-2.4 glib-2.0 gssdp pxcore-libnode"
 
