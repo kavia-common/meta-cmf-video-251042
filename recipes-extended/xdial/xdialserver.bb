@@ -3,33 +3,32 @@ DESCRIPTION = "RDK DIAL 2.1 server"
 
 LICENSE = "Apache-2.0"
 SECTION = "console/utils"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=d7a8c87b0741f248c5139ca80a783231"
+LIC_FILES_CHKSUM = "file://../LICENSE;md5=d7a8c87b0741f248c5139ca80a783231"
+
+FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
 PV = "2.1+git${SRCREV}"
-S = "${WORKDIR}/git"
+S = "${WORKDIR}/git/server"
 
 SRCREV = "${AUTOREV}"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/xdialserver;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GITHUB_MASTER_BRANCH}"
+SRC_URI_append_dunfell = " file://40543_xdial-changes.patch"
 
-inherit systemd coverity
+inherit systemd coverity cmake
 DEPENDS+="c-ares curl util-linux libxml2 libsoup-2.4 glib-2.0 gssdp pxcore-libnode"
 
 DIAL_INSTALL_PREFIX = "/usr/share/xdial"
-
-do_compile () {
-    oe_runmake -C ${S}
-}
 
 do_install () {
     install -d ${D}${DIAL_INSTALL_PREFIX}
     install -d ${D}${systemd_unitdir}/system
 
-    install -m0755 ${S}/server/plat/scripts/startXdial.sh ${D}${DIAL_INSTALL_PREFIX}
-    install -m0755 ${S}/server/plat/scripts/restartXdial_onAddressChange.sh ${D}${DIAL_INSTALL_PREFIX}
-    install -m 0644 ${S}/server/plat/scripts/xdial.service ${D}${systemd_unitdir}/system
-    install -m0755 ${S}/server/plat/libgdial-plat.so ${D}${DIAL_INSTALL_PREFIX}
-    install -m0755 ${S}/server/gdial-server ${D}${DIAL_INSTALL_PREFIX}
+    install -m0755 ${S}/plat/scripts/startXdial.sh ${D}${DIAL_INSTALL_PREFIX}
+    install -m0755 ${S}/plat/scripts/restartXdial_onAddressChange.sh ${D}${DIAL_INSTALL_PREFIX}
+    install -m 0644 ${S}/plat/scripts/xdial.service ${D}${systemd_unitdir}/system
+    install -m0755 ${WORKDIR}/build/plat/libgdial-plat.so ${D}${DIAL_INSTALL_PREFIX}
+    install -m0755 ${WORKDIR}/build/gdial-server ${D}${DIAL_INSTALL_PREFIX}
 }
 
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
