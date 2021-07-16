@@ -13,17 +13,30 @@ S = "${WORKDIR}/git/server"
 SRCREV = "${AUTOREV}"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/xdialserver;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GITHUB_MASTER_BRANCH}"
-SRC_URI_append_dunfell = " file://40543_xdial-changes.patch"
+SRC_URI_append_dunfell = " file://40543_xdial-changes.patch;apply=0"
 
 SRC_URI += "file://rtdial-enable-hide.patch;apply=0"
 
 # we need to patch to code for xdialserver
 do_xdialserver_patches() {
+    cd ${S}
+    if [ ! -e patch1_applied ]; then
+        if [ -f ${WORKDIR}/40543_xdial-changes.patch ]; then
+            bbnote "Patching 40543_xdial-changes.patch"
+            patch -p1 < ${WORKDIR}/40543_xdial-changes.patch
+        fi
+
+        touch patch1_applied
+    fi
+
     cd ${S}/..
-    if [ ! -e patch_applied ]; then
-        bbnote "Patching rtdial-enable-hide.patch"
-        patch -p1 < ${WORKDIR}/rtdial-enable-hide.patch
-        touch patch_applied
+    if [ ! -e patch2_applied ]; then
+        if [ -f ${WORKDIR}/rtdial-enable-hide.patch ]; then
+            bbnote "Patching rtdial-enable-hide.patch"
+            patch -p1 < ${WORKDIR}/rtdial-enable-hide.patch
+        fi
+
+        touch patch2_applied
     fi
 }
 addtask xdialserver_patches after do_unpack before do_configure
@@ -40,8 +53,8 @@ do_install () {
     install -m0755 ${S}/plat/scripts/startXdial.sh ${D}${DIAL_INSTALL_PREFIX}
     install -m0755 ${S}/plat/scripts/restartXdial_onAddressChange.sh ${D}${DIAL_INSTALL_PREFIX}
     install -m 0644 ${S}/plat/scripts/xdial.service ${D}${systemd_unitdir}/system
-    install -m0755 ${WORKDIR}/build/plat/libgdial-plat.so ${D}${DIAL_INSTALL_PREFIX}
-    install -m0755 ${WORKDIR}/build/gdial-server ${D}${DIAL_INSTALL_PREFIX}
+    install -m0755 ${B}/plat/libgdial-plat.so ${D}${DIAL_INSTALL_PREFIX}
+    install -m0755 ${B}/gdial-server ${D}${DIAL_INSTALL_PREFIX}
 }
 
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
