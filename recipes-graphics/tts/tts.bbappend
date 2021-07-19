@@ -1,1 +1,3 @@
 inherit coverity
+
+LDFLAGS += "-lsecurityagent"
