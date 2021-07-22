@@ -1,5 +1,5 @@
---- a/server/plat/rtdial.cpp	2021-07-06 10:15:22.006671611 -0700
-+++ b/server/plat/rtdial.cpp	2021-07-06 10:17:00.686870450 -0700
+--- server/plat/rtdial.cpp	2021-07-06 10:15:22.006671611 -0700
++++ server/plat/rtdial.cpp	2021-07-06 10:17:00.686870450 -0700
 @@ -372,7 +372,7 @@ int gdial_os_application_stop(const char
  }
  
