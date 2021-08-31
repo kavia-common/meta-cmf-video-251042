@@ -1,13 +1,24 @@
 #!/bin/bash
 
-HOSTNAME="${COLLECTD_HOSTNAME:-x1}"
+HOSTNAME="${COLLECTD_HOSTNAME:-rdk}"
 INTERVAL=10
+index=0
+config_file="/tmp/process.config"
+check_md5sum=""
 
 #TODO: Process list will be read from the file in future for easy updates during run time.
-declare -a Process_List=(
-"/usr/bin/WPEFramework" "/usr/bin/WPEWebProcess" "/usr/bin/WPENetworkProcess" "WPEProcess -l libWPEFrameworkOCDM.so -c OCDMImplementation -C OCDM"
-"WPEProcess -l libWPEFrameworkCobalt.so -c CobaltImplementation -C Cobalt" )
+declare -a Process_List=( "WPEFramework:/usr/bin/WPEFramework" "WPEWebProcess:/usr/bin/WPEWebProcess" "WPENetworkProcess:/usr/bin/WPENetworkProcess" "OCDM:WPEProcess -l libWPEFrameworkOCDM.so -c OCDMImplementation -C OCDM" "Cobalt:WPEProcess -l libWPEFrameworkCobalt.so -c CobaltImplementation -C Cobalt" "tr69hostif:/usr/bin/tr69hostif" )
+declare -a Custom_Process_List
 
+
+function clearAndUpdateCustomProcessList {
+  index=0
+  Custom_Process_List=()
+  for process_info in "${Process_List[@]}"; do
+    Custom_Process_List[$index]=$process_info
+    index=`expr $index + 1`
+  done
+}
 
 
 function collectStats {
@@ -17,41 +28,50 @@ function collectStats {
   USED_CPU=$(echo $stats | awk '{print $1}')
   USED_RES=$(echo $stats | awk '{print $2}')
   USED_SHR=$(echo $stats | awk '{print $3}')
+  PS_RSS=$(grep "VmRSS" /proc/$mainPID/status   | tr -cd '[:digit:]')
+  PS_VMSIZE=$(grep "VmSize" /proc/$mainPID/status | tr -cd '[:digit:]')
 
   echo "PUTVAL \"$HOSTNAME/exec-$process_name/counter-${process_name}_UsedRES\" interval=$INTERVAL N:$USED_RES"
   echo "PUTVAL \"$HOSTNAME/exec-$process_name/gauge-${process_name}_UsedCPU\" interval=$INTERVAL N:$USED_CPU"
   echo "PUTVAL \"$HOSTNAME/exec-$process_name/counter-${process_name}_UsedSHR\" interval=$INTERVAL N:$USED_SHR"
+  echo "PUTVAL \"$HOSTNAME/processes-$process_name/ps_rss\" interval=$INTERVAL N:$PS_RSS"
+  echo "PUTVAL \"$HOSTNAME/processes-$process_name/ps_vm\" interval=$INTERVAL N:$PS_VMSIZE"
+  #TODO: Process PID has to be sent
+  #echo "PUTVAL \"$HOSTNAME/exec-$process_name/counter-${process_name}_ps_rss\" interval=$INTERVAL N:$PS_RSS"
+  #echo "PUTVAL \"$HOSTNAME/exec-$process_name/counter-${process_name}_ps_vm\" interval=$INTERVAL N:$PS_VMSIZE"
+  #echo "PUTVAL \"$HOSTNAME/exec-$process_name/counter-${process_name}_ps_pid\" interval=$INTERVAL N:$mainPID"
 }
 
 
-# Get length of an array
-arraylength=${#Process_List[@]}
-
-
 while sleep "$INTERVAL"; do
- for (( i=0; i<${arraylength}; i++ ));
- do
-  if [ "${Process_List[$i]}" = "/usr/bin/WPEFramework" ]; then
-    process_name="WPEFramework"
-  elif [ "${Process_List[$i]}" = "/usr/bin/WPENetworkProcess" ]; then
-    process_name="WPENetworkProcess"
-  elif [ "${Process_List[$i]}" = "WPEProcess -l libWPEFrameworkOCDM.so -c OCDMImplementation -C OCDM" ]; then
-    process_name="OCDM"
-  elif [ "${Process_List[$i]}" = "WPEProcess -l libWPEFrameworkCobalt.so -c CobaltImplementation -C Cobalt" ]; then
-    process_name="Cobalt"
-  elif [ "${Process_List[$i]}" = "/usr/bin/WPEWebProcess" ]; then
-    process_name="WPEWebProcess"
-  fi
- 
-  #Get PID of the process
-  mainPID=$(ps aux | grep "${Process_List[$i]}" | grep -v "grep" | awk {'print $2'} | head -n 1 | tr -d "\n")
+    if [[ ! -f $config_file || ! -s $config_file ]]; then
+        check_md5sum=""
+        clearAndUpdateCustomProcessList
+    elif [[ -f $config_file && -s $config_file ]]; then
+        config_md5sum=`md5sum $config_file`
+        if [[ $config_md5sum != $check_md5sum ]]; then
+            check_md5sum=$config_md5sum
+            clearAndUpdateCustomProcessList
+            while IFS= read -r line; do
+               if [[ ! -z $line && ! $line =~ ^#.* ]]; then
+                   Custom_Process_List[$index]=$line
+                   index=`expr $index + 1`
+               fi
+            done < $config_file
+        fi
+    fi
+    for info in "${Custom_Process_List[@]}"; do
+        process_name=$(echo $info    | cut -d ":" -f 1)
+        process_command=$(echo $info | cut -d ":" -f 2)
 
-  #Continue the loop if the process is not running while querying
-  if [ -z "$mainPID" ]
-  then
-    continue
-  fi
+        #Get PID of the process
+        mainPID=$(ps aux | grep "${process_command}" | grep -v "grep" | awk {'print $2'} | head -n 1 | tr -d "\n")
 
-  collectStats $mainPID $process_name
- done
+        #Continue the loop if the process is not running while querying
+        if [ -z "$mainPID" ]
+        then
+          continue
+        fi
+        collectStats $mainPID $process_name
+     done
 done
