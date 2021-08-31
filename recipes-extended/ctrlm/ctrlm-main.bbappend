@@ -6,3 +6,5 @@ SRCREV_ctrlm-vendor = "${AUTOREV}"
 DEPENDS_append = " ctrlm-headers"
 
 EXTRA_OECONF_append = " --enable-cpc"
+
+EXTRA_OECONF_append_dunfell = " --enable-dunfell-build"
