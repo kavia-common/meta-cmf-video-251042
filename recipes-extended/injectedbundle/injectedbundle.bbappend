@@ -1,3 +1,1 @@
 inherit coverity
-
-EXTRA_OECMAKE += "-DENABLE_SECURITY_TOKEN=0"
