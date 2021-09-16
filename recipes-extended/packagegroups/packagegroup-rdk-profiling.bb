@@ -1,6 +1,6 @@
 SUMMARY = "Custom package group for rdk profiling tools"
 
-LICENSE = "RDK"
+LICENSE = "MIT"
 
 inherit packagegroup
 
