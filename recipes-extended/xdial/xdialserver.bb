@@ -12,7 +12,9 @@ S = "${WORKDIR}/git/server"
 
 SRCREV = "${AUTOREV}"
 
-SRC_URI = "${CMF_GITHUB_ROOT}/xdialserver;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GITHUB_MASTER_BRANCH}"
+#to match with stable2 version in comcast
+SRC_URI = "${CMF_GITHUB_ROOT}/xdialserver;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GITHUB_STABLE2_BRANCH}"
+
 SRC_URI_append_dunfell = " file://40543_xdial-changes.patch;apply=0"
 
 SRC_URI += "file://rtdial-enable-hide.patch;apply=0"
@@ -51,7 +53,8 @@ do_xdialserver_patches() {
 addtask xdialserver_patches after do_unpack before do_configure
 
 inherit systemd coverity cmake
-DEPENDS+="c-ares curl util-linux libxml2 libsoup-2.4 glib-2.0 gssdp pxcore-libnode"
+
+DEPENDS += "openssl c-ares curl util-linux glib-2.0 pxcore-libnode wpeframework wpeframework-clientlibraries wpeframework-interfaces iarmmgrs libxml2 libsoup-2.4 gssdp"
 
 DIAL_INSTALL_PREFIX = "/usr/share/xdial"
 
