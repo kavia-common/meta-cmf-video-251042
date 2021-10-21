@@ -9,4 +9,12 @@ do_install_append() {
    install -m 0755 ${S}/../lib/rdk/insertPartnerId.sh ${D}${base_libdir}/rdk
 }
 
+do_install_append_client() {
+    if [ -f ${D}${systemd_unitdir}/system/virtual-moca-iface.service ]; then
+        rm ${D}${systemd_unitdir}/system/virtual-moca-iface.service
+    fi
+}
+
+SYSTEMD_SERVICE_${PN}_remove_client = "virtual-moca-iface.service"
+
 FILES_${PN} += "/home/root/authService/"
