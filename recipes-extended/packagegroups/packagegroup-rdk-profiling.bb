@@ -13,6 +13,8 @@ PACKAGES = "\
 RDEPENDS_packagegroup-rdk-profiling = "\
   collectd \
   gperftools \
-  smem \   
+  smem \
+  systemd-analyze \
+  systemd-bootchart \
+  lmbench \
   "
-
