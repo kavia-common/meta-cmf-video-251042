@@ -43,7 +43,7 @@ function clearAndUpdateCustomProcessList {
 function collectStats {
   mainPID=$1
   process_name=$2
-  stats=$((top -b -n2 -d0.2 -p $mainPID | tail -3 | awk '{memory=$6;cpu=$9,SHR=$7} END {print cpu; print memory; print SHR}') 2>/dev/null);
+  stats=$((top -b -n2 -d0.2 -p $mainPID | tail -3 | awk '{memory=$6;cpu=$9;SHR=$7} END {print cpu; print memory; print SHR}') 2>/dev/null);
   USED_CPU=$(echo $stats | awk '{print $1}')
   USED_RES=$(echo $stats | awk '{print $2}')
   USED_SHR=$(echo $stats | awk '{print $3}')
