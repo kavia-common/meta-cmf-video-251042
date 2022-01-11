@@ -4,7 +4,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=39fb5e7bc6aded7b6d2a5f5aa553425f"
 
 PR = "r1"
 
-SRC_URI = "git://github.com/rdkcentral/ThunderNanoServices.git;protocol=git;branch=master;name=thunderservices"
+SRC_URI = "git://github.com/rdkcentral/ThunderNanoServices.git;protocol=https;branch=master;name=thunderservices"
 # revision: Nov 27, 2020
 SRCREV = "86491ccac40461606e2798c7a743ede9b06a835b"
 
