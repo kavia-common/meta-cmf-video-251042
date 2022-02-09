@@ -1,0 +1,64 @@
+From 9ddf60706738c05dc925f9c687aca711463df484 Mon Sep 17 00:00:00 2001
+From: Stephen Foulds <stephen.foulds@consult.red>
+Date: Fri, 20 Aug 2021 11:41:46 +0000
+Subject: [PATCH] RDK-33247: Launch WPE-based apps in container based on RFC
+
+When Feature.Dobby.WPE.Enable set, launch HtmlApp, LightningApp
+and SaD in containers
+
+Signed-off-by: Stephen Foulds <stephen.foulds@sky.uk>
+---
+ RDKShell/RDKShell.cpp | 33 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
+
+diff --git a/RDKShell/RDKShell.cpp b/RDKShell/RDKShell.cpp
+index cca27eac..459e4419 100755
+--- a/RDKShell/RDKShell.cpp
++++ b/RDKShell/RDKShell.cpp
+@@ -3195,7 +3195,7 @@ namespace WPEFramework {
+                     }
+                 }
+ 
+-                if (type == "Cobalt")
++                if (!type.empty() && type == "Cobalt")
+                 {
+                     if (configuration.find("\"preload\"") == std::string::npos)
+                     {
+@@ -3206,6 +3206,37 @@ namespace WPEFramework {
+                     }
+                 }
+ 
++                // One RFC controls all WPE-based apps
++                if (!type.empty() && (type == "HtmlApp" || type == "LightningApp" || type == "SearchAndDiscoveryApp" ))
++                {
++#ifdef RFC_ENABLED
++                    RFC_ParamData_t param;
++                    if (Utils::getRFCConfig("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Dobby.WPE.Enable", param))
++                    {
++                        JsonObject root;
++                        if (param.type == WDMP_BOOLEAN && strncasecmp(param.value, "true", 4) == 0)
++                        {
++                            std::cout << "dobby WPE rfc true - launching " << type << " in container mode " << std::endl;
++                            root = configSet["root"].Object();
++                            root["mode"] = JsonValue("Container");
++                        }
++                        else
++                        {
++                            std::cout << "dobby WPE rfc false - launching " << type << " in out-of-process mode " << std::endl;
++                            root = configSet["root"].Object();
++                            root["outofprocess"] = JsonValue(true);
++                        }
++                        configSet["root"] = root;
++                    }
++                    else
++                    {
++                        std::cout << "reading dobby WPE rfc failed - launching " << type << " in default mode" << std::endl;
++                    }
++#else
++                    std::cout << "rfc is disabled and unable to check for " << type << " container mode " << std::endl;
++#endif
++                }
++
+                 status = thunderController->Set<JsonObject>(RDKSHELL_THUNDER_TIMEOUT, method.c_str(), configSet);
+ 
+                 std::cout << "set status: " << status << std::endl;

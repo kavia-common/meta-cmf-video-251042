@@ -1,0 +1,54 @@
+From 405126516c69f63c33e47ee276477d39d1446a93 Mon Sep 17 00:00:00 2001
+From: Stephen Foulds <stephen.foulds@consult.red>
+Date: Fri, 1 Oct 2021 14:53:32 +0000
+Subject: [PATCH] RDK-33894: Launch Cobalt in container
+
+Reason for change: When RFC enabled, launch
+Cobalt in Dobby container
+
+Test Procedure: Enable Feature.Dobby.Cobalt RFC and reboot
+Risks: Low
+
+Signed-off-by: Stephen Foulds <stephen.foulds@consult.red>
+---
+ RDKShell/RDKShell.cpp | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/RDKShell/RDKShell.cpp b/RDKShell/RDKShell.cpp
+index 4303d23b..658ec6ce 100755
+--- a/RDKShell/RDKShell.cpp
++++ b/RDKShell/RDKShell.cpp
+@@ -3253,6 +3253,33 @@ namespace WPEFramework {
+                         std::cout << "setting Cobalt preload: " << preload << "\n";
+                         configSet["preload"] = JsonValue(preload);
+                     }
++
++#ifdef RFC_ENABLED
++                    RFC_ParamData_t param;
++                    if (Utils::getRFCConfig("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Dobby.Cobalt.Enable", param))
++                    {
++                        JsonObject root;
++                        if (param.type == WDMP_BOOLEAN && strncasecmp(param.value, "true", 4) == 0)
++                        {
++                            std::cout << "dobby rfc true - launching cobalt in container mode " << std::endl;
++                            root = configSet["root"].Object();
++                            root["mode"] = JsonValue("Container");
++                        }
++                        else
++                        {
++                            std::cout << "dobby rfc false - launching cobalt in local mode " << std::endl;
++                            root = configSet["root"].Object();
++                            root["outofprocess"] = JsonValue(true);
++                        }
++                        configSet["root"] = root;
++                    }
++                    else
++                    {
++                        std::cout << "reading cobalt dobby rfc failed " << std::endl;
++                    }
++#else
++                    std::cout << "rfc is disabled and unable to check for cobalt container mode " << std::endl;
++#endif
+                 }
+ 
+                 // One RFC controls all WPE-based apps

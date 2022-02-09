@@ -1,0 +1,54 @@
+From 7bd921494588cf6779ab187ee4b5e686e81c89ed Mon Sep 17 00:00:00 2001
+From: Stephen Foulds <stephen.foulds@sky.uk>
+Date: Wed, 23 Jun 2021 17:42:09 +0100
+Subject: [PATCH] RDK-32095: Launch Netflix in Dobby container
+
+Reason for change: Netflix should run in a dobby container
+when the RFC is enabled.
+
+Test Procedure: Enable RFC. Netflix config should have "mode: Container"
+set instead of "mode: Local"
+
+Signed-off-by: Stephen Foulds <stephen.foulds@sky.uk>
+---
+ RDKShell/RDKShell.cpp | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/RDKShell/RDKShell.cpp b/RDKShell/RDKShell.cpp
+index b89410cb..4303d23b 100755
+--- a/RDKShell/RDKShell.cpp
++++ b/RDKShell/RDKShell.cpp
+@@ -3215,6 +3215,33 @@ namespace WPEFramework {
+                     {
+                         setSuspendResumeStateOnLaunch = false;
+                     }
++
++#ifdef RFC_ENABLED
++                    RFC_ParamData_t param;
++                    if (Utils::getRFCConfig("Device.DeviceInfo.X_RDKCENTRAL-COM_RFC.Feature.Dobby.Netflix.Enable", param))
++                    {
++                        JsonObject root;
++                        if (param.type == WDMP_BOOLEAN && strncasecmp(param.value, "true", 4) == 0)
++                        {
++                            std::cout << "dobby rfc true - launching netflix in container mode " << std::endl;
++                            root = configSet["root"].Object();
++                            root["mode"] = JsonValue("Container");
++                        }
++                        else
++                        {
++                            std::cout << "dobby rfc false - launching netflix in local mode " << std::endl;
++                            root = configSet["root"].Object();
++                            root["mode"] = JsonValue("Local");
++                        }
++                        configSet["root"] = root;
++                    }
++                    else
++                    {
++                        std::cout << "reading netflix dobby rfc failed " << std::endl;
++                    }
++#else
++                    std::cout << "rfc is disabled and unable to check for netflix container mode " << std::endl;
++#endif
+                 }
+ 
+                 if (!type.empty() && type == "Cobalt")
