@@ -38,4 +38,6 @@ PACKAGECONFIG[systemservices]       = "-DPLUGIN_SYSTEMSERVICES=ON \
 PACKAGECONFIG[rdkservicestest]      = "-DRDK_SERVICES_TEST=ON,,gtest"
 
 DEPENDS_remove = "${@bb.utils.contains('DISTRO_FEATURES', 'ipclient', ' audiocapturemgr storagemanager', '', d)}"
-
+do_install_append () {
+      sed -i 's/\"assign\":\ \[/\"assign\":\ \[{\"url\":\"\*:\/\/apps.rdkcentral.com\",\"role\":\"privileged\"},/' ${WORKDIR}/thunder_acl.json
+}
