@@ -42,3 +42,5 @@ do_install_append () {
 }
 
 DEPENDS += " iarmbus"
+DEPENDS += " ctrlm-headers"
+DEPENDS += " ctrlm-main"
