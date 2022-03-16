@@ -1,0 +1,22 @@
+From 451204f06954e87fef2e419909170fe79d232ef6 Mon Sep 17 00:00:00 2001
+From: Steve Ford <steve.ford@oceanbluesoftware.co.uk>
+Date: Wed, 16 Mar 2022 15:05:10 +0000
+Subject: [PATCH] RDKDEV-260: Remove trailing comma to fix compilation error
+
+---
+ DTV/DTV.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/DTV/DTV.h b/DTV/DTV.h
+index 28d07f1f9..1ea490985 100644
+--- a/DTV/DTV.h
++++ b/DTV/DTV.h
+@@ -88,7 +88,7 @@ namespace WPEFramework
+             public:
+                Config() : Core::JSON::Container(),
+                   SubtitleProcessing(false),
+-                  TeletextProcessing(false),
++                  TeletextProcessing(false)
+                {
+                    Add(_T("subtitleprocessing"), &SubtitleProcessing);
+                    Add(_T("teletextprocessing"), &TeletextProcessing);

@@ -6,6 +6,7 @@ SRC_URI += " file://0001-RDKCOM-2201-RDKService-plugin-config-configurable.patch
 SRC_URI += " file://0001-RDK-33247-Launch_WPE_container.patch"
 SRC_URI += " file://0001-RDK-32095-Launch_netflix_container.patch"
 SRC_URI += " file://0001-RDK-35853-Crash_observed_when_few_plugins_are_activated.patch"
+SRC_URI += " file://2353-RDKDEV-260_Remove_trailing_comma_to_fix_compilation_error.patch"
 
 inherit coverity
 #Common package config for all accelerator and rpi devices
