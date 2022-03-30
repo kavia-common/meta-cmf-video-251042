@@ -1,0 +1,1 @@
+RDEPENDS_packagegroup-rdk-media-common += " ${@bb.utils.contains('DISTRO_FEATURES', 'apparmor', 'apparmor', '', d)}"
