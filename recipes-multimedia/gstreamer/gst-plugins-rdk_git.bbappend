@@ -4,6 +4,7 @@ inherit coverity
 
 RDEPENDS_${PN}_remove_ipclient = "${VIRTUAL-RUNTIME_dtcpmgr}"
 
-PACKAGECONFIG_remove = "${@bb.utils.contains('DISTRO_FEATURES', 'ipclient', 'dtcpdec dtcpenc', '', d)}"
+PACKAGECONFIG_remove_ipclient = "dtcpdec"
+PACKAGECONFIG_remove_ipclient = "dtcpenc"
 
-DEPENDS_remove = "${@bb.utils.contains('DISTRO_FEATURES', 'ipclient', 'rmfgeneric', '', d)} "
+DEPENDS_remove_ipclient = "rmfgeneric"

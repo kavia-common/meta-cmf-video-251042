@@ -9,4 +9,4 @@ PNI_CONFIG_DISABLE_CONNECTIVITY_TEST = "true"
 PNI_CONFIG_ALLOW_PNI_TO_DISABLE_WIFI = "false"
 
 #add iarm-event-sender for ipclient profile
-RDEPENDS_${PN} += "${@bb.utils.contains("DISTRO_FEATURES", "ipclient", "iarm-event-sender", "", d)}"
+RDEPENDS_${PN}_append_ipclient = " iarm-event-sender"
