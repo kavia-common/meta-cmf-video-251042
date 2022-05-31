@@ -4,7 +4,6 @@ SRC_URI_remove = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branc
 SRC_URI += " git://github.com/rdkcentral/rdkservices.git;protocol=https;branch=main"
 SRC_URI += " file://0001-RDKCOM-2201-RDKService-plugin-config-configurable.patch"
 SRC_URI += " file://0001-RDK-33247-Launch_WPE_container.patch"
-SRC_URI += " file://0001-RDK-32095-Launch_netflix_container.patch"
 SRC_URI += " file://warehouse-rdkservices.patch"
 SRC_URI_append_morty = " ${@bb.utils.contains('DISTRO_FEATURES', 'streamfs', 'file://RDKDEV-286_Added_LinearPlaybackControl_plugin.patch', '', d)}"
 
