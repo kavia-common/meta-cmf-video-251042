@@ -9,7 +9,11 @@ SRC_URI_append_morty = " ${@bb.utils.contains('DISTRO_FEATURES', 'streamfs', 'fi
 
 inherit coverity
 #Common package config for all accelerator and rpi devices
-PACKAGECONFIG_remove =  "hdmiinput activitymonitor stateobserver avinput"
+PACKAGECONFIG_remove =  " \
+			activitymonitor stateobserver \
+			${@bb.utils.contains('DISTRO_FEATURES', 'rdk-tv', '',' hdmiinput avinput', d)} \
+			"
+
 PACKAGECONFIG_append =  " ${@bb.utils.contains('DISTRO_FEATURES', 'wifi',              ' wifimanager', ' ', d)} "
 PACKAGECONFIG_append =  " deviceinfo playerinfo displayinfo usbaccess"
 
