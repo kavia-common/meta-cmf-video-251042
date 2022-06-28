@@ -1,3 +1,5 @@
+inherit coverity
+
 DEPENDS += "iarmmgrs-hal-headers iarmbus"
 
 CFLAGS_append = " \
