@@ -1,0 +1,24 @@
+From: Stefan Verkoyen <sverkoyen.contractor@libertyglobal.com>
+Subject: RDKCMF-8791 reference image: initial support for LISA
+Index: git/LISA/LISA.config
+===================================================================
+--- git.orig/LISA/LISA.config
++++ git/LISA/LISA.config
+@@ -1,14 +1,9 @@
+ set(autostart true)
+ 
+ map()
+-    kv(dbpath "/mnt/apps")
+-    kv(appspath "/mnt/apps")
+-    kv(datapath "/mnt/data/apps")
+-    key(root)
+-    map()
+-        kv(outofprocess true)
+-        kv(mode "Container")
+-    end()
++    kv(dbpath "/opt/dac_apps")
++    kv(appspath "/opt/dac_apps/apps")
++    kv(datapath "/opt/dac_apps/data")
+ end()
+ 
+ ans(configuration)

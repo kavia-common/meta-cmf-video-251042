@@ -5,6 +5,8 @@ SRC_URI += " git://github.com/rdkcentral/rdkservices.git;protocol=https;branch=m
 SRC_URI += " file://0001-RDKCOM-2201-RDKService-plugin-config-configurable.patch"
 SRC_URI += " file://0001-RDK-33247-Launch_WPE_container.patch"
 SRC_URI += " file://warehouse-rdkservices.patch"
+SRC_URI += " file://0102-support-lisa.patch"
+SRC_URI += " file://0103-fix-for-surface-compositor.patch"
 
 inherit coverity
 #Common package config for all accelerator and rpi devices
