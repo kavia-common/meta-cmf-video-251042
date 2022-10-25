@@ -23,3 +23,5 @@ CXXFLAGS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'build_for_sky', ' -D
 # Breakpad processname and logfile mapping
 BREAKPAD_LOGMAPPER_PROCLIST = "controlMgr"
 BREAKPAD_LOGMAPPER_LOGLIST = "ctrlm_log.txt"
+
+TELEMETRY_SUPPORT = "true"
