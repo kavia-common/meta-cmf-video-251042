@@ -11,7 +11,9 @@ SRC_URI += "file://after_syslog.conf"
 
 do_install_append() {
    install -d ${D}/home/root/authService
+   install -d ${D}${systemd_unitdir}/system
    install -m 0755 ${S}/../lib/rdk/insertPartnerId.sh ${D}${base_libdir}/rdk
+   install -m 0644 ${S}/../systemd_units/container-setup.service ${D}${systemd_unitdir}/system
 }
 
 do_install_append_client() {
@@ -21,5 +23,6 @@ do_install_append_client() {
 }
 
 SYSTEMD_SERVICE_${PN}_remove_client = "virtual-moca-iface.service"
+SYSTEMD_SERVICE_${PN} += "container-setup.service"
 
 FILES_${PN} += "/home/root/authService/"
