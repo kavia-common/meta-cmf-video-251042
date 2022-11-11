@@ -3,7 +3,6 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:"
 SRC_URI_remove = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main"
 SRC_URI += " git://github.com/rdkcentral/rdkservices.git;protocol=https;branch=main"
 SRC_URI += " file://0001-RDKCOM-2201-RDKService-plugin-config-configurable.patch"
-SRC_URI += " file://0001-RDK-33247-Launch_WPE_container.patch"
 SRC_URI += " file://warehouse-rdkservices.patch"
 
 inherit coverity
