@@ -11,7 +11,7 @@ DEPENDS = "openssl jsoncpp glib-2.0 gstreamer1.0 gstreamer1.0-plugins-base wpefr
 RDEPENDS_${PN} += "protobuf mongoose"
 
 S = "${WORKDIR}/git"
-inherit cmake
+inherit cmake coverity
 
 FILES_SOLIBSDEV = ""
 
