@@ -13,11 +13,10 @@ RDEPENDS_${PN} += "protobuf mongoose"
 S = "${WORKDIR}/git"
 inherit cmake coverity
 
-FILES_SOLIBSDEV = ""
+FILES_${PN}-client += "${libdir}/libRialtoClient.so.*"
 
-FILES_${PN}-client += "${libdir}/libRialtoClient.so"
 FILES_${PN}-server += "${bindir}/RialtoServer"
-FILES_${PN}-server += "${libdir}/libRialtoServerMain.so"
-FILES_${PN}-servermanager += "${bindir}/RialtoServerManagerSim"
-FILES_${PN}-servermanager += "${libdir}/libRialtoServerManager.so"
+FILES_${PN}-server += "${libdir}/libRialtoServerMain.so.*"
 
+FILES_${PN}-servermanager += "${bindir}/RialtoServerManagerSim"
+FILES_${PN}-servermanager += "${libdir}/libRialtoServerManager.so.*"

@@ -6,11 +6,8 @@ SRC_URI = "${CMF_GITHUB_ROOT}/rialto-gstreamer;protocol=${CMF_GIT_PROTOCOL};bran
 SRCREV = "${AUTOREV}"
 
 DEPENDS = "openssl jsoncpp glib-2.0 gstreamer1.0 gstreamer1.0-plugins-base wpeframework-clientlibraries protobuf protobuf-native rialto rialto-ocdm"
-RDEPENDS_${PN} += "protobuf"
 
 S = "${WORKDIR}/git"
 inherit cmake coverity
-
-FILES_SOLIBSDEV = ""
 
 FILES_${PN} += "${libdir}/gstreamer-1.0/libgstrialtosinks.so"

@@ -6,12 +6,8 @@ SRC_URI = "${CMF_GITHUB_ROOT}/rialto-ocdm;protocol=${CMF_GIT_PROTOCOL};branch=${
 SRCREV = "${AUTOREV}"
 
 DEPENDS = "openssl jsoncpp glib-2.0 gstreamer1.0 gstreamer1.0-plugins-base wpeframework-clientlibraries protobuf protobuf-native rialto"
-RDEPENDS_${PN} += "protobuf"
 
 S = "${WORKDIR}/git"
+
 inherit cmake coverity
 
-FILES_SOLIBSDEV = ""
-
-FILES_${PN} += "${libdir}/libocdmRialto.so"
-FILES_${PN} += "${PKG_CONFIG_DIR}/*.pc"
