@@ -4,6 +4,9 @@ AAMP_RELEASE_TAG_NAME = "${RDK_GIT_BRANCH}"
 SRC_URI_remove = "file://0001-Find-JSC-include-path.patch"
 SRC_URI += "file://0001-Find-JSC-include-path.patch;apply=no"
 
+SRC_URI_remove = "file://0001-Updated-Find-JSC-include-path.patch"
+SRC_URI += "file://0001-Updated-Find-JSC-include-path.patch;apply=no"
+
 SRCREV_aamp = "${AUTOREV}"
 
 DEPENDS += "iarmbus"
@@ -22,7 +25,11 @@ do_aamp_patches() {
     cd ${S}
     if [ ! -e patch_applied ]; then
         bbnote "Patching 0001-Find-JSC-include-path.patch"
-        patch -p1 < ${WORKDIR}/0001-Find-JSC-include-path.patch
+        patch -p1 < ${WORKDIR}/0001-Find-JSC-include-path.patch || echo "ERROR or Patch already applied"
+
+        bbnote "Patching 0001-Updated-Find-JSC-include-path.patch"
+        patch -p1 < ${WORKDIR}/0001-Updated-Find-JSC-include-path.patch || echo "ERROR or Patch already applied"
+
         touch patch_applied
     fi
 }
