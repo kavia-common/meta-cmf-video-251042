@@ -12,7 +12,7 @@ inherit cmake coverity
 
 PACKAGES =+ "${PN}-client ${PN}-server ${PN}-servermanager-lib ${PN}-servermanager"
 
-PACKAGECONFIG[server] = "-DENABLE_SERVER=ON,-DENABLE_SERVER=OFF,wpeframework-clientlibraries gstreamer1.0 gstreamer1.0-plugins-base glib-2.0"
+PACKAGECONFIG[server] = "-DENABLE_SERVER=ON,-DENABLE_SERVER=OFF,wpeframework-clientlibraries gstreamer1.0 gstreamer1.0-plugins-base glib-2.0 rdk-gstreamer-utils"
 PACKAGECONFIG[servermanager] = "-DENABLE_SERVER_MANAGER=ON,-DENABLE_SERVER_MANAGER=OFF,mongoose,"
 
 # The 'servermanager' package config has a runtime
@@ -28,3 +28,5 @@ FILES_${PN}-servermanager += "${bindir}/RialtoServerManagerSim"
 RDEPENDS_${PN}-servermanager += "${PN}-server"
 
 FILES_${PN}-servermanager-lib += "${libdir}/libRialtoServerManager.so.*"
+
+RDEPENDS_rialto-server += " rdk-gstreamer-utils"
