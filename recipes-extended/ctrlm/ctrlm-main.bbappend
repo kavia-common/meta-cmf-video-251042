@@ -25,3 +25,12 @@ BREAKPAD_LOGMAPPER_PROCLIST = "controlMgr"
 BREAKPAD_LOGMAPPER_LOGLIST = "ctrlm_log.txt"
 
 TELEMETRY_SUPPORT = "true"
+
+do_configure_append() {
+    echo '{
+    "voice" : {
+    "url_src_ptt"                :  "avs://example.com",
+    "server_hosts"               : [ "*localhost.test" ]
+    }
+    }' > ${CTRLM_CONFIG_OEM_ADD}
+}
