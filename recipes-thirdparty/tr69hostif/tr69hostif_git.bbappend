@@ -1,3 +1,5 @@
+FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
+SRC_URI += "file://community_defaults.json"
 inherit coverity
 
 DEPENDS_append_hybrid = " netsrvmgr"
@@ -13,3 +15,7 @@ DEPENDS_remove_ipclient = "tr69agent-headers"
 CPPFLAGS_remove_ipclient = "-DMEDIA_CLIENT"
 
 PACKAGECONFIG_remove_ipclient = "sdcard"
+
+do_install_append () {
+   install -m 0755 ${WORKDIR}/community_defaults.json  ${D}${sysconfdir}/partners_defaults.json
+}
