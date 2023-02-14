@@ -1,3 +1,14 @@
+From dee96a48c2078ffa2c245f757457d7fba2dceeac Mon Sep 17 00:00:00 2001
+From: Jenkins Slave <jenkins@code.rdkcentral.com>
+Date: Tue, 14 Feb 2023 11:03:23 +0000
+Subject: [PATCH] dtv_outofprocess
+
+---
+ interfaces/IDTV.h | 594 ++++++++++++++++++++++++++++++++++++++++++++++
+ interfaces/Ids.h  |  28 +++
+ 2 files changed, 622 insertions(+)
+ create mode 100644 interfaces/IDTV.h
+
 diff --git a/interfaces/IDTV.h b/interfaces/IDTV.h
 new file mode 100644
 index 0000000..b52a715
@@ -599,13 +610,13 @@ index 0000000..b52a715
 +}
 +
 diff --git a/interfaces/Ids.h b/interfaces/Ids.h
-index 7ed1a50..ad4d664 100644
+index a64b916..a0b9e83 100644
 --- a/interfaces/Ids.h
 +++ b/interfaces/Ids.h
-@@ -249,6 +249,34 @@ namespace Exchange {
-         
- 	ID_WATERMARK,
-         ID_WATERMARK_NOTIFICATION,
+@@ -247,6 +247,34 @@ namespace Exchange {
+         ID_BROWSER_SCRIPTING,
+         ID_BROWSER_COOKIEJAR,
+         ID_BROWSER_COOKIEJAR_NOTIFICATION,
 +
 +        ID_DTV,
 +        ID_DTV_NOTIFICATION,
@@ -637,3 +648,6 @@ index 7ed1a50..ad4d664 100644
      };
  }
  }
+-- 
+2.37.3
+
