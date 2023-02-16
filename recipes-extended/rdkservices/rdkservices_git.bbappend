@@ -5,6 +5,7 @@ SRC_URI += " git://github.com/rdkcentral/rdkservices.git;protocol=https;branch=m
 SRC_URI += " file://0001-RDKCOM-2201-RDKService-plugin-config-configurable.patch"
 SRC_URI += " file://warehouse-rdkservices.patch"
 SRC_URI += " ${@bb.utils.contains('DISTRO_FEATURES', 'tinyrdk', ' file://0002-Listen-to-keyevents.patch','', d)}"
+SRC_URI += " file://0003-RDKDEV-677-Change-to-resolve-deadlock-and-timeout.patch"
 
 inherit coverity
 #Common package config for all accelerator and rpi devices
