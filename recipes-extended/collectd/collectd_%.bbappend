@@ -4,6 +4,7 @@ SRC_URI += " \
         file://collectd-rdk.conf \
         file://collectd-exec.sh \
        "
+DEPENDS_remove = "rrdtool"
 
 RDEPENDS_${PN} += " bash"
 CFLAGS_append_dunfell = "  -Wno-error=vla-larger-than= "
