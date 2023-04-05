@@ -1,7 +1,9 @@
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 SRC_URI += "file://ltp_executor.sh  \
             ${@bb.utils.contains('DISTRO_FEATURES', 'enable_kernel_testing', 'file://0014-TDK_Kernel_testing_syscalls.patch', '',d)} \
-           "
+            ${@bb.utils.contains('DISTRO_FEATURES', 'enable_kernel_testing', 'file://0015-TDK_Time_measurement.patch', '',d)} \
+	   "
+
 
 do_install_append () {
 

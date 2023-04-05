@@ -11,6 +11,8 @@ get_test_status()
        echo -e  "Total_tests:$total_tests\nPassed:$tests_passed\nFailed:$tests_failed\nSkipped:$tests_skipped\nStatus:PASSED\n"
    else
        echo -e  "Total_tests:$total_tests\nPassed:$tests_passed\nFailed:$tests_failed\nSkipped:$tests_skipped\nStatus:FAILED\n"
+       Failed_Case=$(awk   '/FAIL/ {print $0}'         $LTP_RESULT_PATH/$ltp_result_file | sed 's/2/ /g' | sed 's/FAIL/ /g' | xargs | sed 's/ /,/g')
+       echo "Failed_Tests : [$Failed_Case]"
    fi
    $LTP_RESULT_PATH/$ltp_result_file 2>/dev/null
    $LTP_RESULT_PATH/$ltp_result_file >> $LTP_LOG_FILE 2>/dev/null
@@ -44,24 +46,34 @@ if [ ! -d $LTP_LOG_PATH ]; then
 fi
 
 [ -f $LTP_LOG_FILE ] && rm -rf $LTP_LOG_FILE
-rm -rf $LTP_BIN_PATH/results/* 2>/dev/null
+rm -rf $LTP_BIN_PATH/results/* 2>/dev/nll
 
-echo -e "Executing Testsuite :$@"
-echo "-----------------------------------------"
+if [ "$2" = "" ];
+then
+	REPEAT_TEST=1
+else
+	REPEAT_TEST=$2
+fi
 
-for i in $@
+count=0
+
+while [ $REPEAT_TEST -gt 0 ];
+
 do
-    echo -e "Executing Test_Suite is :$i"
-    echo -e "Test Summary of $i"
-    echo "***********************************"
     if [ -f $LTP_BIN_PATH/runltp ];
     then
-        $LTP_BIN_PATH/runltp -f $i >> $LTP_LOG_FILE
-        LTP_TEST_STATUS=`get_test_status`
+	count=$(( $count+1))
+	echo "Iteration_$count"
+	echo "Executing_TestSuite_$1"
+        echo "***********************************"
+        $LTP_BIN_PATH/runltp -f $1 >> $LTP_LOG_FILE
+        LTP_TEST_STATUS=`get_test_status`	
         echo "$LTP_TEST_STATUS"
         rm -rf $LTP_BIN_PATH/results/* 2>/dev/null
-        echo -e "Completed Execution of $i"
+	echo -e "\n"
+	REPEAT_TEST=$(( $REPEAT_TEST-1))
     else
         echo "[ERROR]: LTP binary not found"
     fi
 done
+
