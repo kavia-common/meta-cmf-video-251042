@@ -53,5 +53,6 @@ do_install_append () {
 }
 
 DEPENDS += " iarmbus"
-DEPENDS += " ctrlm-headers"
-DEPENDS += " ctrlm-main"
+
+DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm', ' ctrlm-headers', '', d)}"
+DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm', ' ctrlm-main', '', d)}"
