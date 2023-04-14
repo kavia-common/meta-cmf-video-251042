@@ -6,9 +6,6 @@ SRC_URI += " file://0001-RDKCOM-2201-RDKService-plugin-config-configurable.patch
 SRC_URI += " file://warehouse-rdkservices.patch"
 SRC_URI += " ${@bb.utils.contains('DISTRO_FEATURES', 'tinyrdk', ' file://0002-Listen-to-keyevents.patch','', d)}"
 
-SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'enable-rdkv-bt-voice', 'file://0001-RDK-37644-RemoteControl-Plugin.patch', '', d)}"
-SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'enable-rdkv-bt-voice', 'file://0002-RDK-37644-RemoteControl-Plugin-build-support.patch', '', d)}"
-
 inherit coverity
 #Common package config for all accelerator and rpi devices
 PACKAGECONFIG_remove =  " \
@@ -43,7 +40,7 @@ PACKAGECONFIG[systemservices]       = "-DPLUGIN_SYSTEMSERVICES=ON \
 PACKAGECONFIG[rdkservicestest]      = "-DRDK_SERVICES_TEST=ON,,gtest"
 
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'enable-rdkv-bt-voice', 'voiceremotecontrol', '', d)} "
-PACKAGECONFIG[voiceremotecontrol] = "-DPLUGIN_REMOTECONTROL=ON, , ctrlm iarmbus iarmmgrs, ctrlm iarmbus iarmmgrs"
+PACKAGECONFIG[voiceremotecontrol] = "-DPLUGIN_REMOTECONTROL=ON, -DPLUGIN_REMOTECONTROL=OFF, ctrlm iarmmgrs iarmbus, ctrlm iarmmgrs iarmbus"
 
 DEPENDS_remove_ipclient = "audiocapturemgr"
 DEPENDS_remove_ipclient = "storagemanager"
@@ -52,7 +49,7 @@ do_install_append () {
       sed -i 's/\"assign\":\ \[/\"assign\":\ \[{\"url\":\"\*:\/\/apps.rdkcentral.com\",\"role\":\"privileged\"},/' ${D}${sysconfdir}/thunder_acl.json
 }
 
-DEPENDS += " iarmbus"
+CXXFLAGS += " -I${STAGING_DIR_TARGET}${includedir}/rdk/iarmbus "
 
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm', ' ctrlm-headers', '', d)}"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm', ' ctrlm-main', '', d)}"
