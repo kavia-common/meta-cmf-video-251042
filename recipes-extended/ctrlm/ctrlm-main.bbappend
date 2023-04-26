@@ -10,6 +10,7 @@ DEPENDS_append = " ctrlm-headers"
 
 EXTRA_OECONF_append = " --enable-cpc"
 EXTRA_OECONF_append = " --enable-breakpad"
+EXTRA_OECONF_append = " --enable-rf4ce-packet-analysis"
 
 EXTRA_OECONF_append_dunfell = " --enable-dunfell-build"
 
