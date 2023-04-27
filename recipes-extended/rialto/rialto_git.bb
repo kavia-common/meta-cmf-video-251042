@@ -30,5 +30,3 @@ RDEPENDS_${PN}-servermanager += "${PN}-server"
 FILES_${PN}-servermanager-lib += "${libdir}/libRialtoServerManager.so.*"
 
 RDEPENDS_rialto-server += " rdk-gstreamer-utils"
-#Rialto as such does not provide any components causing build failures.
-ALLOW_EMPTY_${PN} = "1"
