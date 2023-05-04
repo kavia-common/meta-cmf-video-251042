@@ -1,0 +1,12 @@
+[Unit]
+Description=RialtoServerManagerSimulator service
+Documentation=https://github.com/rdkcentral/rialto
+
+[Service]
+EnvironmentFile=/etc/default/rialto
+ExecStart=/usr/bin/RialtoServerManagerSim
+ExecStartPost=/bin/sleep 1
+ExecStartPost=/usr/bin/curl -X POST -d "" http://127.0.0.1:9008/SetState/DacApp/Active
+
+[Install]
+WantedBy=multi-user.target

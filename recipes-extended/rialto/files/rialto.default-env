@@ -1,0 +1,6 @@
+# To enable debugging uncomment the following
+# and restart rialto-servermanager-sim.service.
+#RIALTO_DEBUG=5
+#GST_DEBUG=4
+
+SESSION_SERVER_ENV_VARS='GST_ENABLE_SVP=1;XDG_RUNTIME_DIR=/run;RIALTO_SINKS_RANK=0;GST_REGISTRY=/tmp/rialto-server-gstreamer-cache.bin;WAYLAND_DISPLAY=wayland-0;FORCE_SAP=TRUE;FORCE_SVP=TRUE'

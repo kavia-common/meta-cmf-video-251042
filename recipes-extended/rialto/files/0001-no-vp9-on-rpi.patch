@@ -1,0 +1,19 @@
+From: Stefan Verkoyen <sverkoyen.contractor@libertyglobal.com>
+Subject: RDKCMF-8884 Update reference image for new rialto
+Index: git/media/server/gstplayer/include/GstMimeMapping.h
+===================================================================
+--- git.orig/media/server/gstplayer/include/GstMimeMapping.h
++++ git/media/server/gstplayer/include/GstMimeMapping.h
+@@ -80,11 +80,9 @@ inline std::unordered_set<std::string> c
+          {m_gstWrapper->gstCapsFromString("video/x-av1"), {"video/x-av1"}},
+          {m_gstWrapper->gstCapsFromString("video/x-h264"), {"video/h264"}},
+          {m_gstWrapper->gstCapsFromString("video/x-h265"), {"video/h265"}},
+-         {m_gstWrapper->gstCapsFromString("video/x-vp9"), {"video/x-vp9"}},
+          {m_gstWrapper->gstCapsFromString("video/x-h264(memory:DMABuf)"), {"video/h264"}},
+          {m_gstWrapper->gstCapsFromString("video/x-h265(memory:DMABuf)"), {"video/h265"}},
+-         {m_gstWrapper->gstCapsFromString("video/x-av1(memory:DMABuf)"), {"video/x-av1"}},
+-         {m_gstWrapper->gstCapsFromString("video/x-vp9(memory:DMABuf)"), {"video/x-vp9"}}};
++         {m_gstWrapper->gstCapsFromString("video/x-av1(memory:DMABuf)"), {"video/x-av1"}}};
+ 
+     std::unordered_set<std::string> supportedMimes;
+ 
