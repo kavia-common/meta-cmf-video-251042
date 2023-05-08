@@ -1,0 +1,11 @@
+Index: git/src/hostif/parodusClient/parodus.service
+===================================================================
+--- git.orig/src/hostif/parodusClient/parodus.service
++++ git/src/hostif/parodusClient/parodus.service
+@@ -30,3 +30,6 @@ ExecStart=/lib/rdk/startParodus.sh
+ ExecStop=/bin/kill -2 $MAINPID
+ RestartSec=40s
+ Restart=always
++
++[Install]
++WantedBy=multi-user.target
