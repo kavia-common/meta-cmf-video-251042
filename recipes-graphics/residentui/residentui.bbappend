@@ -2,5 +2,5 @@
 
 SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'use-restricted-iconpack', 'https://artifactory.rdkcentral.com/artifactory/accelerator-ui/icon/Icons-Optimal.tar.gz;name=uirealicons;subdir=git/accelerator-home-ui/dist/static/images/', '', d)}"
 
-SRC_URI[uirealicons.sha256sum] = "43531021b6f3faa534de2b15073c8145a3ad9dc70a131427321a2da698636860"
+SRC_URI[uirealicons.sha256sum] = "c7266864e4c37287817d3025e37f11373965762f32a5450668b1f5f0d9a3a108"
 
