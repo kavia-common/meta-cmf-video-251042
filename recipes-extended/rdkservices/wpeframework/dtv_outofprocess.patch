@@ -1,6 +1,6 @@
-From dee96a48c2078ffa2c245f757457d7fba2dceeac Mon Sep 17 00:00:00 2001
+From 2de1c2c07b76841e7512cc594eea44cf1e8b01fc Mon Sep 17 00:00:00 2001
 From: Jenkins Slave <jenkins@code.rdkcentral.com>
-Date: Tue, 14 Feb 2023 11:03:23 +0000
+Date: Mon, 15 May 2023 11:00:42 +0100
 Subject: [PATCH] dtv_outofprocess
 
 ---
@@ -610,13 +610,13 @@ index 0000000..b52a715
 +}
 +
 diff --git a/interfaces/Ids.h b/interfaces/Ids.h
-index a64b916..a0b9e83 100644
+index 6eb81b7..1c45b9a 100644
 --- a/interfaces/Ids.h
 +++ b/interfaces/Ids.h
-@@ -247,6 +247,34 @@ namespace Exchange {
-         ID_BROWSER_SCRIPTING,
-         ID_BROWSER_COOKIEJAR,
+@@ -255,6 +255,34 @@ namespace Exchange {
          ID_BROWSER_COOKIEJAR_NOTIFICATION,
+         ID_TEXT_TO_SPEECH,
+         ID_TEXT_TO_SPEECH_NOTIFICATION,
 +
 +        ID_DTV,
 +        ID_DTV_NOTIFICATION,
