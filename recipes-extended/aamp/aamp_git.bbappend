@@ -5,6 +5,9 @@ AAMP_RELEASE_TAG_NAME = "${RDK_GIT_BRANCH}"
 SRC_URI_remove = "file://0001-Find-JSC-include-path.patch"
 SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe-2.28', 'file://0001-Find-JSC-include-path.patch;apply=no', '', d)}"
 
+LIC_FILES_CHKSUM_remove = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=97dd37dbf35103376811825b038fc32b"
+
 SRC_URI_remove = "file://0001-Updated-Find-JSC-include-path.patch"
 SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe-2.28', 'file://0001-Updated-Find-JSC-include-path.patch;apply=no', '', d)}"
 
