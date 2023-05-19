@@ -30,5 +30,5 @@ do_install_append () {
     cp -rf ${B}/binutils ${t}
 }
 
-RDEPENDS_${PN}_append_dunfell = " bash "
+RDEPENDS_${PN}_append = " bash "
 PRIVATE_LIBS_${PN}_append = "libapparmor.so.1"

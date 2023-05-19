@@ -7,7 +7,7 @@ SRC_URI += " \
 DEPENDS_remove = "rrdtool"
 
 RDEPENDS_${PN} += " bash"
-CFLAGS_append_dunfell = "  -Wno-error=vla-larger-than= "
+CFLAGS_append = "  -Wno-error=vla-larger-than= "
 
 do_install_append(){
 	install -D -m 0644 ${WORKDIR}/collectd-rdk.conf ${D}${sysconfdir}/collectd.conf
