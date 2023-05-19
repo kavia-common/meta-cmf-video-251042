@@ -1,8 +1,14 @@
 profile default /** flags=(attach_disconnected){
   capability,
+  network,
   mount,
+  remount,
+  umount,
+  pivot_root,
   ptrace,
   signal,
+  dbus,
+  unix,
   /{,**} mrwlk,    # Allows all file access apart from execute permissions
   /{,**} pix,
   change_profile -> **,
