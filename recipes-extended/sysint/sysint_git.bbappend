@@ -8,6 +8,18 @@ SRC_URI += "${CMF_GIT_ROOT}/rdk/devices/opensource/intel-x86-pc/emulator/sysint;
 
 SRC_URI += "file://after_dumplog.conf"
 SRC_URI += "file://after_syslog-ng.conf"
+SRC_URI += "file://0001-RDKDEV-760-Fix-UUID-retrieve-logic.patch;apply=no"
+
+addtask sysint_patches after do_unpack do_patch before do_configure
+
+do_sysint_patches() {
+    cd ${S}/../
+    if [ ! -e patch_applied ]; then
+        bbnote "Patching 0001-RDKDEV-760-Fix-UUID-retrieve-logic.patch from '${S}/../'"
+        patch -p1 < ${WORKDIR}/0001-RDKDEV-760-Fix-UUID-retrieve-logic.patch
+        touch patch_applied
+    fi
+}
 
 do_install_append() {
    install -d ${D}/home/root/authService

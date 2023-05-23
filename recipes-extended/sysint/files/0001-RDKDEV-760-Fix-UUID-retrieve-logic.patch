@@ -1,0 +1,37 @@
+From 97e31193107fcd5f9d0021e6e3995444344968eb Mon Sep 17 00:00:00 2001
+From: Arun P Madhavan <arun_madhavan@comcast.com>
+Date: Tue, 23 May 2023 16:00:36 -0400
+Subject: [PATCH] RDKDEV-760: Fix UUID retrieve logic
+
+Reason for change: The UUID generation logic relies on ReceiverID
+of /lib/rdk/getPartnerId.sh which returns EMPTY on Community devices.
+This causes same default UUID being used on all devices causing
+conflict behavior at Mobile App or DIAL Client. This change fixes
+the above issue by using authService provided UUID.
+Risks: Low
+Source: RDKM
+License: Inherited
+Upstream-Status: Pending
+Priority: P3
+
+Signed-off-by: Arun Madhavan <arun_madhavan@comcast.com>
+---
+ lib/rdk/getPartnerId.sh | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/lib/rdk/getPartnerId.sh b/lib/rdk/getPartnerId.sh
+index d070b78..5807005 100644
+--- a/lib/rdk/getPartnerId.sh
++++ b/lib/rdk/getPartnerId.sh
+@@ -42,6 +42,8 @@ getReceiverId()
+            cat $aspath/deviceid.dat
+        elif [ -f $wbpath/wbdevice.dat ]; then
+            cat $wbpath/wbdevice.dat
++       elif [ $(curl -s -o /dev/null -w "%{http_code}" http://localhost:50050/authService/getDeviceId) == 200 ] && [ "${COMMUNITY_BUILDS}" == "true" ]; then
++           echo "$(curl -s http://localhost:50050/authService/getDeviceId | sed 's/["{}\\ ]//g' | sed 's/,/\n/g' | grep "deviceId" | cut -d : -f 2)"
+        else
+            echo ""
+        fi
+-- 
+2.25.1
+
