@@ -11,5 +11,5 @@ do_rfc_patches() {
     fi
 }
 
-addtask rfc_patches after do_unpack before do_configure
+addtask rfc_patches after do_unpack do_patch before do_configure
 

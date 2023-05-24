@@ -28,7 +28,7 @@ do_tr69hostif_patches() {
         touch patch_applied
     fi
 }
-addtask tr69hostif_patches after do_unpack before do_configure
+addtask tr69hostif_patches after do_unpack do_patch before do_configure
 
 do_install_append () {
    install -m 0755 ${WORKDIR}/community_defaults.json  ${D}${sysconfdir}/partners_defaults.json
