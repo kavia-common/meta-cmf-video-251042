@@ -38,7 +38,7 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 SRC_URI += "file://rialto-servermanager-sim.service"
 SRC_URI += "file://rialto.default-env"
 SRC_URI_append_rpi = " file://0001-no-vp9-on-rpi.patch;apply=no"
-
+SRC_URI += "file://0001-wayland-display-for-server.patch;apply=no"
 # we need to patch to code for rialto
 do_rialto_rpi_patches() {
     cd ${S}
@@ -49,7 +49,15 @@ do_rialto_rpi_patches() {
             touch rpi_patch_applied
         fi
     fi
+    if [ -e ${WORKDIR}/0001-wayland-display-for-server.patch ]; then
+        if [ ! -e wdis_patch_applied ]; then
+            bbnote "Patching 0001-wayland-display-for-server.patch"
+            patch -p1 < ${WORKDIR}/0001-wayland-display-for-server.patch
+            touch wdis_patch_applied
+        fi
+    fi
 }
+
 addtask rialto_rpi_patches after do_unpack before do_configure
 
 inherit systemd
