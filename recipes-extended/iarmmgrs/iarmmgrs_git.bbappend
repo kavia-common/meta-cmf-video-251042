@@ -9,6 +9,7 @@ INCLUDE_DIRS += " -I${STAGING_INCDIR}/nopoll \
 LDFLAGS += " -lnopoll -lgio-2.0 -lgobject-2.0 -ljansson -lssl -lcrypto -lcurl -lyajl"
 
 CFLAGS_append = " -DNO_RF4CE "
+CFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'ripple2.0', '-DENABLE_LINUX_REMOTE_KEYS', '', d)}"
 
 do_install_append() {
     # Install header files

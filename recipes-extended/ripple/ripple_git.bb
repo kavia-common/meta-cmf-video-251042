@@ -1,0 +1,51 @@
+SUMMARY = "Firebolt reference implementation for RDK"
+HOMEPAGE = "https://github.com/rdkcentral/Ripple"
+SECTION = "console/utils"
+LICENSE = "Apache-2.0"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
+
+require ripple-versions.inc
+
+SRC_URI += "${OPEN_RIPPLE_SRCURI}"
+SRCREV_rmain = "${OPEN_RIPPLE_SRCVER}"
+
+SRCREV_FORMAT ="rmain"
+PV = "${RIPPLE_VERSION}"
+
+#Working directory for open components
+S = "${OPEN_RIPPLE_S}"
+
+#Announce as firebolt provider
+PROVIDES = "firebolt"
+RPROVIDES_${PN} = "firebolt"
+
+#LLVM fails if this is not there
+DEPENDS += " openssl"
+
+#Runtime dependency on wpeframework
+RDEPENDS_${PN} = "wpeframework"
+
+#RDK logging support
+inherit syslog-ng-config-gen
+
+SYSLOG-NG_FILTER = "ripple"
+SYSLOG-NG_SERVICE_ripple = "ripple.service"
+# Logs to /opt/logs/ripple.log
+SYSLOG-NG_DESTINATION_ripple = "ripple.log"
+SYSLOG-NG_LOGRATE_ripple = "high"
+
+#Cargo default to install binaries and libraries. Just install systemd services
+do_install_append() {
+	install -d ${D}${systemd_unitdir}/system
+	install -m 0644 ${OPEN_RIPPLE_S}/systemd/ripple.service ${D}${systemd_unitdir}/system/ripple.service
+        install -d ${D}${sysconfdir}
+        install -m 0644 ${OPEN_RIPPLE_S}/examples/manifest/device-manifest-example.json ${D}${sysconfdir}/firebolt-device-manifest.json
+        install -m 0644 ${OPEN_RIPPLE_S}/examples/manifest/extn-manifest-example.json ${D}${sysconfdir}/firebolt-extn-manifest.json
+        install -m 0644 ${OPEN_RIPPLE_S}/examples/manifest/app-library-example.json ${D}${sysconfdir}/firebolt-app-library.json
+}
+
+FILES_${PN} += "${bindir}/*"
+FILES_${PN} += "${libdir}/*"
+FILES_${PN} += "${sysconfdir}/*"
+SYSTEMD_SERVICE_${PN} = "ripple.service"
+
