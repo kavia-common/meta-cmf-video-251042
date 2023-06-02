@@ -13,7 +13,7 @@ S = "${WORKDIR}/git/server"
 SRCREV = "${AUTOREV}"
 
 #to match with stable2 version in comcast
-SRC_URI = "${CMF_GITHUB_ROOT}/xdialserver;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GITHUB_STABLE2_BRANCH}"
+SRC_URI = "${CMF_GITHUB_ROOT}/xdialserver;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GITHUB_MAIN_BRANCH}"
 
 SRC_URI += "file://40543_xdial-changes.patch;apply=0"
 SRC_URI += "file://rtdial-enable-hide.patch;apply=0"
