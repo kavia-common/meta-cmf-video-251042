@@ -16,12 +16,8 @@ PROVIDES += "${PN}-client ${PN}-server ${PN}-servermanager-lib ${PN}-servermanag
 PACKAGECONFIG[server] = "-DENABLE_SERVER=ON,-DENABLE_SERVER=OFF,wpeframework-clientlibraries gstreamer1.0 gstreamer1.0-plugins-base glib-2.0 rdk-gstreamer-utils,"
 PACKAGECONFIG[servermanager-sim] = "-DENABLE_SERVER_MANAGER=ON,-DENABLE_SERVER_MANAGER=OFF,mongoose,"
 
-# The 'servermanager-sim' package config has a runtime dependency
-# (via rialto-servermanager-lib)
-# on the 'RialtoServer' executable and as such
-# requires the 'server' package config to be enabled as well.
-PACKAGECONFIG ??= "${@bb.utils.contains('DISTRO_FEATURES', 'rialto_servermanager_sim', 'server servermanager-sim', '', d)} \
-                   ${@bb.utils.contains('DISTRO_FEATURES', 'rialto', 'server servermanager-sim', '', d)}"
+# Enable these by default. Package servermanager-lib also needs them.
+PACKAGECONFIG ??= "server servermanager-sim"
 
 FILES_${PN}-client += "${libdir}/libRialtoClient.so.*"
 FILES_${PN}-server += "${bindir}/RialtoServer"
