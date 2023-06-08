@@ -18,6 +18,7 @@ SRC_URI = "${CMF_GITHUB_ROOT}/xdialserver;protocol=${CMF_GIT_PROTOCOL};branch=${
 SRC_URI += "file://40543_xdial-changes.patch;apply=0"
 SRC_URI += "file://rtdial-enable-hide.patch;apply=0"
 SRC_URI += "file://gdial-response-delay.patch;apply=0"
+SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4', 'file://0002_WPEFrameworkProtocols_Library_Changed.patch;apply=0','', d)}"
 
 # we need to patch the code for xdialserver
 do_xdialserver_patches() {
@@ -48,6 +49,14 @@ do_xdialserver_patches() {
 
         touch gdial-response-delay_patch_applied
     fi
+     if [ ! -e 0002_WPEFrameworkProtocols_Library_Changed_patch_applied ]; then
+         if [ -f ${WORKDIR}/0002_WPEFrameworkProtocols_Library_Changed.patch ]; then
+             bbnote "Patching 0002_WPEFrameworkProtocols_Library_Changed.patch"
+             patch -p1 < ${WORKDIR}/0002_WPEFrameworkProtocols_Library_Changed.patch
+         fi
+
+         touch 0002_WPEFrameworkProtocols_Library_Changed_patch_applied
+     fi
 }
 addtask xdialserver_patches after do_unpack before do_configure
 

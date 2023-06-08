@@ -1,0 +1,2 @@
+CFLAGS += " -fpermissive "
+CXXFLAGS += " -fpermissive "

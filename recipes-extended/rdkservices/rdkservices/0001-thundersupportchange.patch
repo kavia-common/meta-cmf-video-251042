@@ -1,0 +1,68 @@
+diff --git a/Monitor/Monitor.h b/Monitor/Monitor.h
+index bcbf78bc..36ed1bbf 100644
+--- a/Monitor/Monitor.h
++++ b/Monitor/Monitor.h
+@@ -820,14 +820,14 @@ namespace Plugin {
+                 _adminLock.Unlock();
+             }
+ #ifdef USE_THUNDER_R4
+-            void Activation(const string& name, PluginHost::IShell* plugin) override
+-            {
+-            }
+-
+-           void Deactivation(const string& name, PluginHost::IShell* plugin) override
+-           {
+-           }
+-
++	    void Activation (const string& callsign, PluginHost::IShell* service)
++	    {
++		    StateChange(service);
++	    }
++	    void Deactivation (const string& callsign, PluginHost::IShell* service)
++	    {
++		    StateChange(service);
++	    }
+            void Activated (const string& callsign, PluginHost::IShell* service) override
+            {
+                 StateChange(service);
+diff --git a/RDKShell/RDKShell.cpp b/RDKShell/RDKShell.cpp
+index 31dba50b..cac23353 100755
+--- a/RDKShell/RDKShell.cpp
++++ b/RDKShell/RDKShell.cpp
+@@ -1009,6 +1009,14 @@ namespace WPEFramework {
+         }
+ 
+ #ifdef USE_THUNDER_R4
++	void RDKShell::MonitorClients::Activation(const string& callsign, PluginHost::IShell* service)
++        {
++            StateChange(service);
++        }
++        void RDKShell::MonitorClients::Deactivation(const string& callsign, PluginHost::IShell* service)
++        {
++            StateChange(service);
++        }
+        void RDKShell::MonitorClients::Activated(const string& callsign, PluginHost::IShell* service)
+        {
+             StateChange(service);
+diff --git a/RDKShell/RDKShell.h b/RDKShell/RDKShell.h
+index 71d5b4ea..bc794ceb 100755
+--- a/RDKShell/RDKShell.h
++++ b/RDKShell/RDKShell.h
+@@ -407,14 +407,8 @@ namespace WPEFramework {
+               private:
+                   virtual void StateChange(PluginHost::IShell* shell);
+ #ifdef USE_THUNDER_R4
+-                  void Activation(const string& name, PluginHost::IShell* plugin) override
+-                  {
+-                  }
+-
+-                  void Deactivation(const string& name, PluginHost::IShell* plugin) override
+-                  {
+-                  }
+-
++		  virtual void  Activation(const string& callSign,  PluginHost::IShell* plugin);
++		  virtual void  Deactivation(const string& callSign,  PluginHost::IShell* plugin);
+                   virtual void  Activated(const string& callSign,  PluginHost::IShell* plugin);
+                   virtual void  Deactivated(const string& callSign,  PluginHost::IShell* plugin);
+                   virtual void  Unavailable(const string& callSign,  PluginHost::IShell* plugin);
+

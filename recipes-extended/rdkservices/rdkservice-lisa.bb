@@ -7,7 +7,7 @@ S = "${WORKDIR}/git"
 
 inherit cmake pkgconfig
 
-DEPENDS += "wpeframework wpeframework-interfaces boost curl libarchive"
+DEPENDS += "wpeframework wpeframework-interfaces boost curl libarchive wpeframework-tools-native"
 
 FILESEXTRAPATHS_prepend := "${THISDIR}/${PN}:"
 SRC_URI = "git://github.com/stagingrdkm/LISA.git;branch=main;protocol=https"
