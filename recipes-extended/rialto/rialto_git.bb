@@ -3,7 +3,8 @@ LICENSE  = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=327e572d11c37963726ba0b02d30cf2c"
 
 SRC_URI = "${CMF_GITHUB_ROOT}/rialto;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GITHUB_MASTER_BRANCH}"
-SRCREV = "${AUTOREV}"
+# 30 May 2023 or head
+SRCREV = "${@bb.utils.contains('DISTRO_FEATURES', 'rialto_head', '${AUTOREV}', '2396a57f68fdf2ed64a6907748ead95f7ded7e64', d)}"
 
 DEPENDS = "protobuf protobuf-native"
 
