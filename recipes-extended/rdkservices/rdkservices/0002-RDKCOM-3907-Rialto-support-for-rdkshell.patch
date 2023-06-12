@@ -1,0 +1,400 @@
+From fcdf770adfb0a1aadfbbf9924bd12da5f6a88d6a Mon Sep 17 00:00:00 2001
+From: jkuria217 <josekutty_kuriakose@cable.comcast.com>
+Date: Thu, 4 May 2023 19:31:39 +0000
+Subject: [PATCH 1/3] Rialto-feature commit
+
+---
+ RDKShell/CMakeLists.txt      |  19 ++++--
+ RDKShell/RDKShell.cpp        |  52 +++++++++++++++-
+ RDKShell/RDKShell.h          |   7 ++-
+ RDKShell/RialtoConnector.cpp | 116 +++++++++++++++++++++++++++++++++++
+ RDKShell/RialtoConnector.h   |  40 ++++++++++++
+ 5 files changed, 225 insertions(+), 9 deletions(-)
+ create mode 100644 RDKShell/RialtoConnector.cpp
+ create mode 100644 RDKShell/RialtoConnector.h
+
+Index: git/RDKShell/CMakeLists.txt
+===================================================================
+--- git.orig/RDKShell/CMakeLists.txt
++++ git/RDKShell/CMakeLists.txt
+@@ -25,12 +25,20 @@ option(PLUGIN_RDKSHELL_READ_MAC_ON_START
+ 
+ find_package(${NAMESPACE}Plugins REQUIRED)
+ find_package(IARMBus)
+-    
+-add_library(${MODULE_NAME} SHARED
+-        RDKShell.cpp
+-        Module.cpp
+-)
+ 
++set (RDKSHELL_SOURCES)
++list(APPEND RDKSHELL_SOURCES RDKShell.cpp)
++list(APPEND RDKSHELL_SOURCES Module.cpp)
++
++if (RIALTO_FEATURE)
++  add_definitions("-DENABLE_RIALTO_FEATURE")
++  list(APPEND RDKSHELL_SOURCES RialtoConnector.cpp)
++endif(RIALTO_FEATURE)
++
++add_library(${MODULE_NAME} SHARED ${RDKSHELL_SOURCES})
++if(RIALTO_FEATURE)
++  target_link_libraries(${MODULE_NAME} PRIVATE ${NAMESPACE}Plugins::${NAMESPACE}Plugins libRialtoServerManager.so)
++endif(RIALTO_FEATURE)
+ set_target_properties(${MODULE_NAME} PROPERTIES
+         CXX_STANDARD 11
+         CXX_STANDARD_REQUIRED YES)
+Index: git/RDKShell/RDKShell.cpp
+===================================================================
+--- git.orig/RDKShell/RDKShell.cpp
++++ git/RDKShell/RDKShell.cpp
+@@ -1449,7 +1449,12 @@ namespace WPEFramework {
+             if((rdkshelltype != NULL) && (strcmp(rdkshelltype , "surface") == 0))
+             {
+ 	      updateSurfaceClientIdentifiers(mCurrentService);
+-	    } 
++	    }
++#ifdef ENABLE_RIALTO_FEATURE
++        LOGWARN("Creating rialto connector");
++        RialtoConnector *rialtoBridge = new RialtoConnector();
++        rialtoConnector = std::shared_ptr<RialtoConnector>(rialtoBridge);
++#endif //  ENABLE_RIALTO_FEATURE
+             return "";
+         }
+ 
+@@ -2145,6 +2150,10 @@ namespace WPEFramework {
+                             result = false;
+                             response["message"] = "Failed to stop container";
+                         }
++#ifdef ENABLE_RIALTO_FEATURE
++                            rialtoConnector->deactivateSession(client);
++                            //Should we wait for the state change ? Naaah
++#endif //ENABLE_RIALTO_FEATURE
+                     }
+                 }
+             }
+@@ -4163,7 +4172,9 @@ namespace WPEFramework {
+                     // Starting a DAC app. Get the info from Packager
+                     LOGINFO("Starting DAC app");
+                     string bundlePath;
+-
++#ifdef ENABLE_RIALTO_FEATURE
++                    string appId;
++#endif //ENABLE_RIALTO_FEATURE
+                     {
+                       // find the bundle location
+                       JsonObject infoParams;
+@@ -4207,6 +4218,9 @@ namespace WPEFramework {
+                       {
+                         LOGINFO("LISA not active");
+                       }
++#ifdef ENABLE_RIALTO_FEATURE
++                      appId = id;
++#endif // ENABLE_RIALTO_FEATURE
+                     }
+ 
+                     if (bundlePath.empty())
+@@ -4242,21 +4256,42 @@ namespace WPEFramework {
+ 
+                     // We know where the app lives and are ready to start it,
+                     // create a display with rdkshell
+-                    if (!createDisplay(client, uri))
++                    if (!createDisplay(client, "wst-"+uri))
+                     {
+                         response["message"] = "Could not create display";
+                         returnResponse(false);
+                     }
+ 
+                     string runtimeDir = getenv("XDG_RUNTIME_DIR");
+-                    string display = runtimeDir + "/" + (gRdkShellSurfaceModeEnabled ? RDKSHELL_SURFACECLIENT_DISPLAYNAME : uri);
++                    string display = runtimeDir + "/" + (gRdkShellSurfaceModeEnabled ? RDKSHELL_SURFACECLIENT_DISPLAYNAME : "wst-"+uri);
+ 
+                     // Set mime type
+                     if (!setMimeType(client, mimeType))
+                     {
+                         LOGWARN("Failed to set mime type - non fatal...");
+                     }
++#ifdef ENABLE_RIALTO_FEATURE
+ 
++                    if(!rialtoConnector->initialized())
++                    {
++                        string sesEnv,rialtoDebug;
++                        LOGWARN("Initializing rialto connector....");
++                        Core::SystemInfo::GetEnvironment(_T("SESSION_SERVER_ENV_VARS"), sesEnv);
++                        Core::SystemInfo::GetEnvironment(_T("RIALTO_DEBUG"), rialtoDebug);
++                        rialtoConnector->initialize(sesEnv,rialtoDebug);
++                    }
++                    LOGWARN("Creating app session ....");
++                    if(!rialtoConnector->createAppSession(client,display, appId))
++                    {
++                        response["message"] = "Rialto app session initialisation failed";
++                        returnResponse(false);
++                    }
++                    if(rialtoConnector->waitForStateChange(appId,RialtoServerStates::INACTIVE,200))
++                    {
++                        response["message"] = "Rialto app session not ready.";
++                        returnResponse(false);
++                    }
++#endif //ENABLE_RIALTO_FEATURE
+                     // Start container
+                     auto ociContainerPlugin = getOCIContainerPlugin();
+                     if (!ociContainerPlugin)
+@@ -4367,6 +4402,10 @@ namespace WPEFramework {
+                         response["message"] = "Could not pause container";
+                         returnResponse(false);
+                     }
++#ifdef ENABLE_RIALTO_FEATURE
++                    rialtoConnector->suspendSession(client);
++                    //Do we need to wait for state change ?
++#endif //ENABLE_RIALTO_FEATURE
+                 }
+                 else
+                 {
+@@ -4421,7 +4460,14 @@ namespace WPEFramework {
+                         response["message"] = "OCIContainer initialisation failed";
+                         returnResponse(false);
+                     }
+-
++#ifdef ENABLE_RIALTO_FEATURE
++                    rialtoConnector->resumeSession(client);
++                    if(rialtoConnector->waitForStateChange(client,RialtoServerStates::ACTIVE,200))
++                    {
++                        response["message"] = "Rialto app session not ready.";
++                        returnResponse(false);
++                    }
++#endif //ENABLE_RIALTO_FEATURE
+                     JsonObject ociContainerResult;
+                     JsonObject param;
+ 
+Index: git/RDKShell/RDKShell.h
+===================================================================
+--- git.orig/RDKShell/RDKShell.h
++++ git/RDKShell/RDKShell.h
+@@ -26,7 +26,9 @@
+ #include <rdkshell/linuxkeys.h>
+ #include <interfaces/ICapture.h>
+ #include "tptimer.h"
+-
++#ifdef ENABLE_RIALTO_FEATURE
++#include "RialtoConnector.h"
++#endif
+ namespace WPEFramework {
+ 
+     namespace Plugin {
+@@ -440,6 +442,9 @@ namespace WPEFramework {
+             bool mEnableEasterEggs;
+             ScreenCapture mScreenCapture;
+             bool mErmEnabled;
++#ifdef ENABLE_RIALTO_FEATURE
++        std::shared_ptr<RialtoConnector>  rialtoConnector;
++#endif //ENABLE_RIALTO_FEATURE
+         };
+ 
+         struct PluginData
+Index: git/RDKShell/RialtoConnector.cpp
+===================================================================
+--- /dev/null
++++ git/RDKShell/RialtoConnector.cpp
+@@ -0,0 +1,137 @@
++/**
++* If not stated otherwise in this file or this component's LICENSE
++* file the following copyright and licenses apply:
++*
++* Copyright 2020 RDK Management
++*
++* Licensed under the Apache License, Version 2.0 (the "License");
++* you may not use this file except in compliance with the License.
++* You may obtain a copy of the License at
++*
++* http://www.apache.org/licenses/LICENSE-2.0
++*
++* Unless required by applicable law or agreed to in writing, software
++* distributed under the License is distributed on an "AS IS" BASIS,
++* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++* See the License for the specific language governing permissions and
++* limitations under the License.
++**/
++
++#include <iostream>
++#include <cstdlib>
++#include "RialtoConnector.h"
++
++#define LOGINFO(fmt, ...) do { fprintf(stderr, " INFO [%s:%d] " fmt "\n", __FUNCTION__, __LINE__, ##__VA_ARGS__); fflush(stderr); } while (0)
++#define LOGWARN(fmt, ...) do { fprintf(stderr, " WARN [%s:%d] " fmt "\n", __FUNCTION__, __LINE__, ##__VA_ARGS__); fflush(stderr); } while (0)
++
++namespace WPEFramework
++{
++    namespace
++    {
++        std::list<std::string> getEnvironmentVariables(std::string & envVarsStr, const std::string & debugLevel)
++        {
++            std::list<std::string> environmentVariables;
++            if(!envVarsStr.empty())
++            {
++                LOGINFO("SESSION_SERVER_ENV_VARS returned %s", envVarsStr.c_str());
++                size_t pos = 0;
++                while ((pos = envVarsStr.find(";")) != std::string::npos)
++                {
++                    environmentVariables.emplace_back(envVarsStr.substr(0, pos));
++                    envVarsStr.erase(0, pos + 1);
++                }
++                environmentVariables.emplace_back(envVarsStr);
++            }
++            else
++                LOGINFO("SESSION_SERVER_ENV_VARS returned empty");
++            return environmentVariables;
++            if(!debugLevel.empty())
++            {
++                setenv("RIALTO_DEBUG",debugLevel.c_str(),1);
++            }
++        }
++    } //anonymous namespace to contain private function.
++ 
++    void RialtoConnector::initialize(std::string & env,const std::string & debug)
++    {
++        LOGWARN(" Rialto Bridge version 1.0");
++        firebolt::rialto::common::ServerManagerConfig config;
++        config.sessionServerEnvVars = getEnvironmentVariables(env,debug);
++        m_serverManagerService = create(shared_from_this(), config);
++        isInitialized = true;
++    }
++    bool RialtoConnector::createAppSession(const std::string &callsign, const std::string &displayName, const std::string &appId)
++    {
++        LOGINFO("Creating app session with callsign %s, display name %s, appid %s", callsign.c_str(), displayName.c_str(), appId.c_str());
++
++        firebolt::rialto::common::AppConfig config = {appId, displayName};
++        return m_serverManagerService->initiateApplication(callsign,
++                                                           RialtoServerStates::ACTIVE,
++                                                           config);
++    }
++    bool RialtoConnector::resumeSession(const std::string &callsign)
++    {
++        if (RialtoServerStates::INACTIVE == getCurrentAppState(callsign))
++            return m_serverManagerService->changeSessionServerState(callsign,
++                                                                    RialtoServerStates::ACTIVE);
++        return false;
++    }
++    bool RialtoConnector::suspendSession(const std::string &callsign)
++    {
++        if (RialtoServerStates::ACTIVE == getCurrentAppState(callsign))
++            return m_serverManagerService->changeSessionServerState(callsign,
++                                                                    RialtoServerStates::INACTIVE);
++        return false;
++    }
++    const RialtoServerStates RialtoConnector::getCurrentAppState(const std::string &callsign)
++    {
++        auto state = appStateMap.find(callsign);
++        if (state != appStateMap.end())
++        {
++            // If the state is not inactive, we have a problem.
++            return state->second;
++        }
++        return RialtoServerStates::ERROR;
++    }
++    bool RialtoConnector::deactivateSession(const std::string &callsign)
++    {
++        LOGINFO("Deactiving app %s", callsign.c_str());
++        RialtoServerStates state = getCurrentAppState(callsign);
++        if (RialtoServerStates::ACTIVE == state ||
++            RialtoServerStates::INACTIVE == state)
++            return m_serverManagerService->changeSessionServerState(callsign,
++                                                                    RialtoServerStates::NOT_RUNNING);
++        LOGINFO("Rialto server is not in active or running state. ");
++        return false;
++    }
++    void RialtoConnector::stateChanged(const std::string &appId,
++                                       const RialtoServerStates &state)
++    {
++        {
++            std::lock_guard<std::mutex> lockguard(m_stateMutex);
++            appStateMap[appId] = state;
++        }
++        m_stateCond.notify_one();
++
++        LOGINFO("[RialtoConnector::stateChanged] State change announced for %s, isActive ? %d ", appId.c_str(), (state == RialtoServerStates::ACTIVE));
++    }
++
++    bool RialtoConnector::waitForStateChange(const std::string &appId, const RialtoServerStates &state, int timeout)
++    {
++        bool status = false;
++        std::unique_lock<std::mutex> lock(m_stateMutex);
++        if (appStateMap[appId] == state)
++        {
++            status = true;
++        }
++        else
++        {
++            if (m_stateCond.wait_for(lock, std::chrono::milliseconds(timeout)) != std::cv_status::timeout)
++            {
++                if (appStateMap[appId] == state)
++                    status = true;
++            }
++        }
++        return status;
++    }
++} // namespace WPEFramework
+Index: git/RDKShell/RialtoConnector.h
+===================================================================
+--- /dev/null
++++ git/RDKShell/RialtoConnector.h
+@@ -0,0 +1,61 @@
++/**
++* If not stated otherwise in this file or this component's LICENSE
++* file the following copyright and licenses apply:
++*
++* Copyright 2020 RDK Management
++*
++* Licensed under the Apache License, Version 2.0 (the "License");
++* you may not use this file except in compliance with the License.
++* You may obtain a copy of the License at
++*
++* http://www.apache.org/licenses/LICENSE-2.0
++*
++* Unless required by applicable law or agreed to in writing, software
++* distributed under the License is distributed on an "AS IS" BASIS,
++* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++* See the License for the specific language governing permissions and
++* limitations under the License.
++**/
++
++#pragma once
++
++#include <map>
++#include <string>
++#include <mutex>
++#include <condition_variable>
++#include "rialto/ServerManagerServiceFactory.h"
++
++namespace WPEFramework
++{
++    using namespace rialto::servermanager::service;
++    // Shadowing to keep Rialto contained in this
++    typedef firebolt::rialto::common::SessionServerState RialtoServerStates;
++
++    class RialtoConnector : public IStateObserver, public std::enable_shared_from_this<RialtoConnector>
++    {
++    public:
++        RialtoConnector() : isInitialized(false) {}
++        virtual ~RialtoConnector() = default;
++        void initialize(std::string &, const std::string &);
++        bool initialized() { return isInitialized; }
++        bool waitForStateChange(const std::string &appid, const RialtoServerStates &state, int timeout);
++        bool createAppSession(const std::string &callsign, const std::string &displayName, const std::string &appId);
++        bool resumeSession(const std::string &callsign);
++        bool suspendSession(const std::string &callsign);
++
++        bool deactivateSession(const std::string &callsign);
++        void stateChanged(const std::string &appId, const RialtoServerStates &state) override;
++
++        RialtoConnector(const RialtoConnector &) = delete;            // No copying
++        RialtoConnector &operator=(const RialtoConnector &) = delete; // No assignment
++
++    private:
++        bool isInitialized;
++        std::mutex m_stateMutex;
++        std::condition_variable m_stateCond;
++        std::unique_ptr<IServerManagerService> m_serverManagerService;
++        std::map<std::string, RialtoServerStates> appStateMap;
++
++        const RialtoServerStates getCurrentAppState(const std::string &callsign);
++    };
++} // namespace WPEFramework
