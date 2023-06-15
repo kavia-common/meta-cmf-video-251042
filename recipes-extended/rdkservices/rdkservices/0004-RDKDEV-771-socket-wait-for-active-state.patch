@@ -1,0 +1,103 @@
+From: Stefan Verkoyen <sverkoyen.contractor@libertyglobal.com>
+Subject: RDKDEV-771 Wait for socket ACTIVE state after creating it
+
+Index: git/RDKShell/RDKShell.cpp
+===================================================================
+--- git.orig/RDKShell/RDKShell.cpp
++++ git/RDKShell/RDKShell.cpp
+@@ -4286,7 +4286,7 @@ namespace WPEFramework {
+                         response["message"] = "Rialto app session initialisation failed";
+                         returnResponse(false);
+                     }
+-                    if(rialtoConnector->waitForStateChange(appId,RialtoServerStates::INACTIVE,200))
++                    if(!rialtoConnector->waitForStateChange(appId,RialtoServerStates::ACTIVE, 2000))
+                     {
+                         response["message"] = "Rialto app session not ready.";
+                         returnResponse(false);
+@@ -4410,7 +4410,11 @@ namespace WPEFramework {
+                     }
+ #ifdef ENABLE_RIALTO_FEATURE
+                     rialtoConnector->suspendSession(client);
+-                    //Do we need to wait for state change ?
++                    if(!rialtoConnector->waitForStateChange(client,RialtoServerStates::INACTIVE, 2000))
++                    {
++                        response["message"] = "Rialto app session could not be set inactive.";
++                        returnResponse(false);
++                    }
+ #endif //ENABLE_RIALTO_FEATURE
+                 }
+                 else
+@@ -4468,7 +4472,7 @@ namespace WPEFramework {
+                     }
+ #ifdef ENABLE_RIALTO_FEATURE
+                     rialtoConnector->resumeSession(client);
+-                    if(rialtoConnector->waitForStateChange(client,RialtoServerStates::ACTIVE,200))
++                    if(!rialtoConnector->waitForStateChange(client,RialtoServerStates::ACTIVE, 2000))
+                     {
+                         response["message"] = "Rialto app session not ready.";
+                         returnResponse(false);
+Index: git/RDKShell/RialtoConnector.cpp
+===================================================================
+--- git.orig/RDKShell/RialtoConnector.cpp
++++ git/RDKShell/RialtoConnector.cpp
+@@ -111,27 +111,36 @@ namespace WPEFramework
+             std::lock_guard<std::mutex> lockguard(m_stateMutex);
+             appStateMap[appId] = state;
+         }
++        LOGINFO("[RialtoConnector::stateChanged] State change announced for %s to %d, isActive ? %d ", appId.c_str(),
++                static_cast<int>(state), (state == RialtoServerStates::ACTIVE));
+         m_stateCond.notify_one();
+-
+-        LOGINFO("[RialtoConnector::stateChanged] State change announced for %s, isActive ? %d ", appId.c_str(), (state == RialtoServerStates::ACTIVE));
+     }
+ 
+-    bool RialtoConnector::waitForStateChange(const std::string &appId, const RialtoServerStates &state, int timeout)
++    // wait until socket is in given state
++    // return true when state set, false on timeout
++    bool RialtoConnector::waitForStateChange(const std::string& appId, const RialtoServerStates& state, int timeoutMillis)
+     {
+         bool status = false;
+         std::unique_lock<std::mutex> lock(m_stateMutex);
+-        if (appStateMap[appId] == state)
+-        {
+-            status = true;
+-        }
+-        else
++        auto startTime = std::chrono::steady_clock::now();
++        auto endTime = startTime + std::chrono::milliseconds(timeoutMillis);
++
++        while (std::chrono::steady_clock::now() < endTime)
+         {
+-            if (m_stateCond.wait_for(lock, std::chrono::milliseconds(timeout)) != std::cv_status::timeout)
++            if (appStateMap[appId] == state)
+             {
+-                if (appStateMap[appId] == state)
+-                    status = true;
++                status = true;
++                break;
+             }
++
++            auto remainingTime = std::chrono::duration_cast<std::chrono::milliseconds>(endTime - std::chrono::steady_clock::now());
++            if (remainingTime.count() <= 0)
++                break;
++
++            m_stateCond.wait_for(lock, remainingTime);
+         }
++
+         return status;
+     }
++
+ } // namespace WPEFramework
+Index: git/RDKShell/RialtoConnector.h
+===================================================================
+--- git.orig/RDKShell/RialtoConnector.h
++++ git/RDKShell/RialtoConnector.h
+@@ -38,7 +38,7 @@ namespace WPEFramework
+         virtual ~RialtoConnector() = default;
+         void initialize(std::string &, const std::string &);
+         bool initialized() { return isInitialized; }
+-        bool waitForStateChange(const std::string &appid, const RialtoServerStates &state, int timeout);
++        bool waitForStateChange(const std::string &appid, const RialtoServerStates &state, int timeoutMillis);
+         bool createAppSession(const std::string &callsign, const std::string &displayName, const std::string &appId);
+         bool resumeSession(const std::string &callsign);
+         bool suspendSession(const std::string &callsign);
