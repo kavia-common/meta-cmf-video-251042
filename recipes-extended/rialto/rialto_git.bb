@@ -35,7 +35,7 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 SRC_URI += "file://rialto-servermanager-sim.service"
 SRC_URI += "file://rialto.default-env"
 SRC_URI_append_rpi = " file://0001-no-vp9-on-rpi.patch;apply=no"
-SRC_URI += "file://0001-wayland-display-for-server.patch;apply=no"
+SRC_URI += " ${@bb.utils.contains('DISTRO_FEATURES', 'rialto_head', '',' file://0001-wayland-display-for-server.patch;apply=no', d)}"
 # we need to patch to code for rialto
 do_rialto_rpi_patches() {
     cd ${S}
