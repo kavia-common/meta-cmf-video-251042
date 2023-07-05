@@ -1,0 +1,24 @@
+diff --git a/lib/rdk/backupLogs.sh b/lib/rdk/backupLogs.sh
+index ade1093..8398ab3 100755
+--- a/lib/rdk/backupLogs.sh
++++ b/lib/rdk/backupLogs.sh
+@@ -136,6 +136,9 @@ if [ "$HDD_ENABLED" = "false" ]; then
+ else
+     backupLog "HDD enabled device"
+     if [ ! `ls $PREV_LOG_PATH/$sysLog` ]; then
++       if [ -e $PREV_LOG_PATH ]; then
++           rm -rf $PREV_LOG_PATH/*
++       fi
+        backupLog "Move logs from $LOG_PATH to $PREV_LOG_PATH"
+        find $LOG_PATH -maxdepth 1 -mindepth 1 \( -type l -o -type f \) \( -iname "*.txt*" -o -iname "*.log*" -o -name "bootlog" \) -exec mv '{}' $PREV_LOG_PATH \;
+        if [ -f /etc/os-release ];then
+@@ -146,6 +149,9 @@ else
+     else
+        find $PREV_LOG_PATH -name last_reboot | xargs rm >/dev/null
+        timestamp=`date "+%m-%d-%y-%I-%M-%S%p"`
++       if [ -e $PREV_LOG_PATH ]; then
++           rm -rf $PREV_LOG_PATH/*
++       fi
+        LogFilePathPerm="$PREV_LOG_PATH/logbackup-$timestamp"
+        mkdir -p $LogFilePathPerm
+        backupLog "Move logs from $LOG_PATH to $LogFilePathPerm"
