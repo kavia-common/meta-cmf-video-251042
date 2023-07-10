@@ -19,9 +19,6 @@ S = "${OPEN_RIPPLE_S}"
 PROVIDES = "firebolt"
 RPROVIDES_${PN} = "firebolt"
 
-#LLVM fails if this is not there
-DEPENDS += " openssl"
-
 #Runtime dependency on wpeframework
 RDEPENDS_${PN} = "wpeframework"
 
