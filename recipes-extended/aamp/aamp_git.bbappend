@@ -8,6 +8,9 @@ SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe-2.28', 'file://0001-Fin
 SRC_URI_remove = "file://0001-Updated-Find-JSC-include-path.patch"
 SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe-2.28', 'file://0001-Updated-Find-JSC-include-path.patch;apply=no', '', d)}"
 
+SRC_URI_remove = "file://aamp-opencdm-cbcs.patch"
+SRC_URI += "file://aamp-opencdm-cbcs.patch;apply=no"
+
 SRCREV_aamp = "${AUTOREV}"
 
 DEPENDS += "iarmbus"
@@ -43,6 +46,14 @@ do_aamp_patches() {
             bbnote "Patching 0001-Updated-Find-JSC-include-path.patch"
             patch -p1 < ${WORKDIR}/0001-Updated-Find-JSC-include-path.patch || echo "ERROR or Patch already applied"
             touch aamp_patch2_applied
+        fi
+    fi
+
+    if [ ! -e aamp_patch3_applied ]; then
+        if [ -f ${WORKDIR}/aamp-opencdm-cbcs.patch ]; then
+            bbnote "Patching aamp-opencdm-cbcs.patch"
+            patch -p1 < ${WORKDIR}/aamp-opencdm-cbcs.patch || echo "ERROR or Patch already applied"
+            touch aamp_patch3_applied
         fi
     fi
 }
