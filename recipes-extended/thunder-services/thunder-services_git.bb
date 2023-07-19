@@ -1,19 +1,20 @@
 SUMMARY = "WPE Framework common plugins"
 LICENSE = "Apache-2.0"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=39fb5e7bc6aded7b6d2a5f5aa553425f"
+LIC_FILES_CHKSUM = "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4', "file://LICENSE;md5=47b1321b4411e96bb5aeb94521850d43","file://LICENSE;md5=39fb5e7bc6aded7b6d2a5f5aa553425f", d)}"
 
-PR = "r1"
+PR = "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4',"R4","r1",d)}"
 
-SRC_URI = "git://github.com/rdkcentral/ThunderNanoServices.git;protocol=https;branch=master;name=thunderservices"
+SRC_URI = "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4',"git://github.com/rdkcentral/ThunderNanoServices.git;protocol=git;branch=R4;name=thunderservices", "git://github.com/rdkcentral/ThunderNanoServices.git;protocol=https;branch=master;name=thunderservices", d)}"
+
 # revision: Nov 27, 2020
-SRCREV = "86491ccac40461606e2798c7a743ede9b06a835b"
+SRCREV = "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4', "34bd4787b612412a29322c569125b07cf8cb341e","86491ccac40461606e2798c7a743ede9b06a835b", d)}"
 
 SRCREV_FORMAT = "thunderservices"
 
-DEPENDS = "wpeframework wpeframework-interfaces"
+DEPENDS = "wpeframework wpeframework-interfaces wpeframework-tools-native"
 
 # ----------------------------------------------------------------------------
-require recipes-extended/rdkservices/include/wpeframework-plugins.inc
+require recipes-extended/wpe-framework/include/wpeframework-plugins.inc
 include recipes-extended/rdkservices/include/remotecontrol.inc
 include include/firmwarecontrol.inc
 
