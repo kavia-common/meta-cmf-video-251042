@@ -5,7 +5,6 @@ SRC_URI += " git://github.com/rdkcentral/rdkservices.git;protocol=https;branch=m
 SRC_URI += " file://0001-RDKCOM-2201-RDKService-plugin-config-configurable.patch"
 SRC_URI += " file://warehouse-rdkservices.patch"
 SRC_URI += " ${@bb.utils.contains('DISTRO_FEATURES', 'tinyrdk', ' file://0002-Listen-to-keyevents.patch','', d)}"
-SRC_URI += " ${@bb.utils.contains('DISTRO_FEATURES', 'rialto', ' file://0002-RDKCOM-3907-Rialto-support-for-rdkshell.patch','', d)}"
 SRC_URI += " ${@bb.utils.contains('DISTRO_FEATURES', 'rialto', ' file://0003-RDKCOM-3921-Gracefull-exit-on-failures.patch','', d)}"
 SRC_URI += " ${@bb.utils.contains('DISTRO_FEATURES', 'rialto', ' file://0004-RDKDEV-771-socket-wait-for-active-state.patch','', d)}"
 
