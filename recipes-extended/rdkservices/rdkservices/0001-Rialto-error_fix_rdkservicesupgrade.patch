@@ -1,0 +1,60 @@
+diff --git a/RDKShell/RialtoConnector.cpp b/RDKShell/RialtoConnector.cpp
+index 471ab61f..16d9e60a 100644
+--- a/RDKShell/RialtoConnector.cpp
++++ b/RDKShell/RialtoConnector.cpp
+@@ -24,40 +24,32 @@
+ #define LOGINFO(fmt, ...) do { fprintf(stderr, " INFO [%s:%d] " fmt "\n", __FUNCTION__, __LINE__, ##__VA_ARGS__); fflush(stderr); } while (0)
+ #define LOGWARN(fmt, ...) do { fprintf(stderr, " WARN [%s:%d] " fmt "\n", __FUNCTION__, __LINE__, ##__VA_ARGS__); fflush(stderr); } while (0)
+ 
++extern char **environ;
++
+ namespace WPEFramework
+ {
+     namespace
+     {
+-        std::list<std::string> getEnvironmentVariables(std::string & envVarsStr, const std::string & debugLevel)
++        std::list<std::string> getEnvironmentVariables()
+         {
+             std::list<std::string> environmentVariables;
+-            if(!envVarsStr.empty())
+-            {
+-                LOGINFO("SESSION_SERVER_ENV_VARS returned %s", envVarsStr.c_str());
+-                size_t pos = 0;
+-                while ((pos = envVarsStr.find(";")) != std::string::npos)
+-                {
+-                    environmentVariables.emplace_back(envVarsStr.substr(0, pos));
+-                    envVarsStr.erase(0, pos + 1);
+-                }
+-                environmentVariables.emplace_back(envVarsStr);
+-            }
+-            else
+-                LOGINFO("SESSION_SERVER_ENV_VARS returned empty");
+-            return environmentVariables;
+-            if(!debugLevel.empty())
++            char **envList = environ;
++            
++            for(;*envList;envList++)
+             {
+-                setenv("RIALTO_DEBUG",debugLevel.c_str(),1);
+-            }
+-        }
++                environmentVariables.emplace_back(*envList);
++            }             
++           return environmentVariables;
++        }	    
+     } //anonymous namespace to contain private function.
+  
+     void RialtoConnector::initialize(std::string & env,const std::string & debug)
+     {
+-        LOGWARN(" Rialto Bridge version 1.0");
+-        std::list<std::string> envList = getEnvironmentVariables(env,debug);
+-        m_serverManagerService = create(shared_from_this(), envList);
+-        isInitialized = true;
++        LOGWARN(" Rialto Bridge version 1.1");
++        firebolt::rialto::common::ServerManagerConfig config;
++        config.sessionServerEnvVars = getEnvironmentVariables();
++        m_serverManagerService = create(shared_from_this(), config);
++        isInitialized = true;	    
+     }
+     bool RialtoConnector::createAppSession(const std::string &callsign, const std::string &displayName, const std::string &appId)
+     {

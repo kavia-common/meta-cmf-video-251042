@@ -8,6 +8,9 @@ SRC_URI += " ${@bb.utils.contains('DISTRO_FEATURES', 'tinyrdk', ' file://0002-Li
 SRC_URI += " ${@bb.utils.contains('DISTRO_FEATURES', 'rialto', ' file://0003-RDKCOM-3921-Gracefull-exit-on-failures.patch','', d)}"
 SRC_URI += " ${@bb.utils.contains('DISTRO_FEATURES', 'rialto', ' file://0004-RDKDEV-771-socket-wait-for-active-state.patch','', d)}"
 
+#THUNDER42 TODO
+SRC_URI += " file://0001-Rialto-error_fix_rdkservicesupgrade.patch"
+
 inherit coverity
 #Common package config for all accelerator and rpi devices
 PACKAGECONFIG_remove =  " \
