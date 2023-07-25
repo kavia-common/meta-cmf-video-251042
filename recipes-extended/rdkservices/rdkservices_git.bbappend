@@ -10,7 +10,6 @@ SRC_URI += " ${@bb.utils.contains('DISTRO_FEATURES', 'rialto', ' file://0004-RDK
 
 #THUNDER42 TODO
 SRC_URI += " file://0001-Rialto-error_fix_rdkservicesupgrade.patch"
-SRC_URI += " file://0001-Proxycast_error_Thunder_R4_2.patch"
 
 inherit coverity
 #Common package config for all accelerator and rpi devices
