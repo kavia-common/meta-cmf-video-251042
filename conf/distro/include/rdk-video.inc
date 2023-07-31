@@ -6,3 +6,6 @@ PREFERRED_VERSION_libcobalt ?= "23.lts.stable"
 
 #Enabling distro related to apparmor from a generic layer as this is a default security feature for all platforms
 DISTRO_FEATURES_append = " apparmor"
+
+#Ripple 2.0 support for firebolt API support RDKVREL-5
+DISTRO_FEATURES_append = " ripple2.0"
