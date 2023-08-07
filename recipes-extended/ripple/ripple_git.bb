@@ -9,6 +9,11 @@ require ripple-versions.inc
 SRC_URI += "${OPEN_RIPPLE_SRCURI}"
 SRCREV_rmain = "${OPEN_RIPPLE_SRCVER}"
 
+SRC_URI += " \
+    file://ripple.conf \
+    file://ripple.path \
+    "
+
 SRCREV_FORMAT ="rmain"
 PV = "${RIPPLE_VERSION}"
 
@@ -31,18 +36,24 @@ SYSLOG-NG_SERVICE_ripple = "ripple.service"
 SYSLOG-NG_DESTINATION_ripple = "ripple.log"
 SYSLOG-NG_LOGRATE_ripple = "high"
 
+CARGO_BUILD_FLAGS += " --features 'sysd'"
+
 #Cargo default to install binaries and libraries. Just install systemd services
 do_install_append() {
 	install -d ${D}${systemd_unitdir}/system
 	install -m 0644 ${OPEN_RIPPLE_S}/systemd/ripple.service ${D}${systemd_unitdir}/system/ripple.service
-        install -d ${D}${sysconfdir}
-        install -m 0644 ${OPEN_RIPPLE_S}/examples/manifest/device-manifest-example.json ${D}${sysconfdir}/firebolt-device-manifest.json
-        install -m 0644 ${OPEN_RIPPLE_S}/examples/manifest/extn-manifest-example.json ${D}${sysconfdir}/firebolt-extn-manifest.json
-        install -m 0644 ${OPEN_RIPPLE_S}/examples/manifest/app-library-example.json ${D}${sysconfdir}/firebolt-app-library.json
+    install -d ${D}${sysconfdir}
+    install -m 0644 ${OPEN_RIPPLE_S}/examples/reference-manifest/IpStb/firebolt-device-manifest.json ${D}${sysconfdir}/firebolt-device-manifest.json
+    install -m 0644 ${OPEN_RIPPLE_S}/examples/reference-manifest/IpStb/firebolt-extn-manifest.json ${D}${sysconfdir}/firebolt-extn-manifest.json
+    install -m 0644 ${OPEN_RIPPLE_S}/examples/reference-manifest/IpStb/firebolt-app-library.json ${D}${sysconfdir}/firebolt-app-library.json
+    install -d ${D}${systemd_unitdir}/system/ripple.service.d/
+    install -m 0644 ${S}/../ripple.conf ${D}${systemd_unitdir}/system/ripple.service.d/
+    install -m 0644 ${S}/../ripple.path ${D}${systemd_unitdir}/system/ripple.path
 }
 
 FILES_${PN} += "${bindir}/*"
 FILES_${PN} += "${libdir}/*"
+FILES_${PN} += "${systemd_unitdir}/system/*"
 FILES_${PN} += "${sysconfdir}/*"
-SYSTEMD_SERVICE_${PN} = "ripple.service"
+SYSTEMD_SERVICE_${PN} = "ripple.path"
 
