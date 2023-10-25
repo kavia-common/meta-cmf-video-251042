@@ -8,6 +8,7 @@ SRC_URI += " ${@bb.utils.contains('DISTRO_FEATURES', 'tinyrdk', ' file://0002-Li
 SRC_URI += " file://0003_Enabling_cobalt_notlaunching_incontainer_mode_fix.patch"
 SRC_URI += " file://0003-Update-WebKitBrowser-useragent-deails-in-system-plugin-platformcapsdata-file.patch"
 SRC_URI += " file://0006_DeviceType_Changes.patch"
+SRC_URI += " file://0007-Added-Enabled-state-for-Wifi-if-we-execute-setEnable-api-from-Wifi-plugin-and-added-persist-param-for-setEnabled.patch"
 
 inherit coverity
 #Common package config for all accelerator and rpi devices
