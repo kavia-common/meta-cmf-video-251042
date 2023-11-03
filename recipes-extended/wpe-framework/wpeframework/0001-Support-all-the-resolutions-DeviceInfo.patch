@@ -1,0 +1,71 @@
+From 0deefda8b0bfba3d69e7ab8a81c9efcc1c995933 Mon Sep 17 00:00:00 2001
+From: natraj_sankarasubbaian <natraj_sankarasubbaian@comcast.com>
+Date: Fri, 27 Oct 2023 06:12:12 +0000
+Subject: [PATCH] Support-all-the resolutions-DeviceInfo
+
+---
+ jsonrpc/DeviceInfo.json | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/jsonrpc/DeviceInfo.json b/jsonrpc/DeviceInfo.json
+index 5677299..a67533d 100644
+--- a/jsonrpc/DeviceInfo.json
++++ b/jsonrpc/DeviceInfo.json
+@@ -49,16 +49,23 @@
+         "576p",
+         "576p50",
+         "720p",
++        "720p24",
++        "720p25",
++        "720p30", 
+         "720p50",
++        "720p60",
+         "1080i",
+         "1080i25",
+         "1080i50",
++        "1080i60",
+         "1080p",
+         "1080p24",
+         "1080p25",
+         "1080p30",
+         "1080p50",
+         "1080p60",
++        "2160p24",
++        "2160p25",
+         "2160p30",
+         "2160p50",
+         "2160p60",
+@@ -73,16 +80,23 @@
+         "RESOLUTION_576P",
+         "RESOLUTION_576P50",
+         "RESOLUTION_720P",
++        "RESOLUTION_720P24",
++        "RESOLUTION_720P25",
++        "RESOLUTION_720P30",
+         "RESOLUTION_720P50",
++        "RESOLUTION_720P60",
+         "RESOLUTION_1080I",
+         "RESOLUTION_1080I25",
+         "RESOLUTION_1080I50",
++        "RESOLUTION_1080I60",
+         "RESOLUTION_1080P",
+         "RESOLUTION_1080P24",
+         "RESOLUTION_1080P25",
+         "RESOLUTION_1080P30",
+         "RESOLUTION_1080P50",
+         "RESOLUTION_1080P60",
++        "RESOLUTION_2160P24",
++        "RESOLUTION_2160P25",
+         "RESOLUTION_2160P30",
+         "RESOLUTION_2160P50",
+         "RESOLUTION_2160P60",
+@@ -867,4 +881,4 @@
+       ]
+     }
+   }
+-}
+\ No newline at end of file
++}
+-- 
+2.17.1
+
