@@ -10,6 +10,8 @@ SRC_URI += " file://0003-Update-WebKitBrowser-useragent-deails-in-system-plugin-
 SRC_URI += " file://0006_DeviceType_Changes.patch"
 SRC_URI += " file://0007-Added-Enabled-state-for-Wifi-if-we-execute-setEnable-api-from-Wifi-plugin-and-added-persist-param-for-setEnabled.patch"
 SRC_URI += " file://0007-Hdmicecsink-osdname-update.patch"
+SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'external-cas', 'https://patch-diff.githubusercontent.com/raw/rdkcentral/rdkservices/pull/4275.patch;name=4275_patch', '', d)}"
+SRC_URI[4275_patch.sha256sum] = "412e145780a3a3e996aad3d23540c386d824372b432b2a6847c32fbb2a542a68"
 
 inherit coverity
 #Common package config for all accelerator and rpi devices
